@@ -1,0 +1,23 @@
+{
+  "name": "pasoapaso-enfermeria",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Paso a Paso · Enfermería — app de estudio para Enfermería Médica",
+  "scripts": {
+    "test": "node tests/logic.test.js",
+    "build:web": "node tools/build-single.js",
+    "sync": "npx cap sync android",
+    "apk": "npx cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/local-notifications": "^8.3.1",
+    "@capacitor/share": "^8.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.3"
+  }
+}

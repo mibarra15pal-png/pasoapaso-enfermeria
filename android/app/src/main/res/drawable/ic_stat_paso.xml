@@ -1,0 +1,4 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+  <!-- Ícono monocromo de notificación: tres escalones -->
+  <path android:fillColor="#FFFFFFFF" android:pathData="M3,19h6v-4h4v-4h4V7h4v2h-2v4h-4v4h-4v4H3z"/>
+</vector>

@@ -1,0 +1,2194 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d6b5b">
+<title>Paso a Paso · Enfermería</title>
+<style>
+:root{--bg:#f5f6f2;--card:#fff;--ink:#17211e;--muted:#4f5b57;--line:#d5dbd6;--pri:#1d6b5b;--pri-ink:#fff;--pri-soft:#e3f0ec;--warn:#8a5a00;--warn-bg:#fff4d6;--bad:#a1281f;--bad-bg:#fde8e6;--ok:#1d6b3a;--ok-bg:#e4f4e8;--info-bg:#eaf0fb;--info:#2a4a86;--r:14px;--fs:18px}
+@media (prefers-color-scheme:dark){:root{--bg:#121816;--card:#1c2421;--ink:#eef3f0;--muted:#b4c0bb;--line:#33403b;--pri:#5cc2a8;--pri-ink:#08201a;--pri-soft:#1f3a33;--warn:#ffd27a;--warn-bg:#3a2e10;--bad:#ff9d93;--bad-bg:#3d1f1c;--ok:#8fe0a8;--ok-bg:#1b3523;--info-bg:#1d2a44;--info:#a9c3ff}}
+*{box-sizing:border-box}
+html{font-size:var(--fs);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;line-height:1.5;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+body.in-session{padding-bottom:24px}
+header.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .brand{font-weight:700;font-size:1rem}
+main{max-width:640px;margin:0 auto;padding:12px 16px 24px}
+h1{font-size:1.55rem;line-height:1.25;margin:.4em 0 .3em}
+h2{font-size:1.25rem;margin:.2em 0 .4em}
+.h3{font-size:1.08rem;margin:0 0 .5em}
+h1:focus,h2:focus{outline:none}
+p{margin:.45em 0}
+a{color:var(--pri)}
+.muted{color:var(--muted)}.small{font-size:.86rem}.center{text-align:center}
+.lead{font-size:1.1rem}
+.eyebrow{text-transform:uppercase;letter-spacing:.06em;font-size:.75rem;color:var(--muted);margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0}
+.card.hero{border:2px solid var(--pri);background:linear-gradient(180deg,var(--pri-soft),var(--card) 70%)}
+.card.soft{background:var(--info-bg)}
+.card.today{border-color:var(--pri)}.card.past{opacity:.7}
+details.card>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details>summary{cursor:pointer;min-height:44px;padding:6px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:10px 18px;border-radius:12px;border:2px solid var(--pri);background:var(--card);color:var(--pri);font:inherit;font-weight:600;cursor:pointer;text-decoration:none;margin:4px 0}
+.btn.primary{background:var(--pri);color:var(--pri-ink)}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.big{width:100%;min-height:58px;font-size:1.15rem;margin-top:10px}
+.btn.link{border:none;background:none;padding:8px 4px;min-height:44px;text-decoration:underline}
+.btn:disabled{opacity:.5}
+.btn:focus-visible,.chip:focus-visible,.opt:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--info);outline-offset:2px}
+.btn.file{position:relative}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>.btn{flex:1 1 auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.9rem;cursor:pointer;text-decoration:none}
+.chip[aria-pressed=true]{border-color:var(--pri);background:var(--pri-soft)}
+.chip input{width:20px;height:20px;margin:0}
+label{display:block;margin:10px 0;font-weight:500}
+label.inline{display:flex;gap:10px;align-items:center}
+input,select,textarea{display:block;width:100%;margin-top:4px;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:48px}
+input[type=checkbox],input[type=radio]{display:inline-block;width:22px;height:22px;min-height:0;margin:0;accent-color:var(--pri)}
+label.inline input[type=number]{display:inline-block}
+textarea{resize:vertical}
+fieldset{border:none;padding:0;margin:12px 0}legend{font-weight:600;margin-bottom:6px;padding:0}
+.scale{display:flex;flex-wrap:wrap;gap:8px}.scale legend{width:100%}
+.scale label{margin:0}.scale input{position:absolute;opacity:0}
+.scale span{display:inline-flex;width:50px;height:50px;align-items:center;justify-content:center;border:2px solid var(--line);border-radius:12px;font-weight:700;cursor:pointer}
+.scale input:checked+span{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.scale input:focus-visible+span{outline:3px solid var(--info)}
+.chips-fs{display:flex;flex-wrap:wrap;gap:8px}.chips-fs legend{width:100%}.chips-fs .chip{margin:0}
+.list{padding-left:1.1em;margin:.3em 0}.list li{margin:.35em 0}
+.unit-link{display:flex;flex-direction:column;gap:4px;padding:8px 0;min-height:48px;text-decoration:none;color:var(--ink)}
+.unit-link span:first-child{font-weight:600;text-decoration:underline;text-decoration-color:var(--line)}
+.badge{display:inline-block;font-size:.78rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--info-bg);color:var(--info);border:1px solid transparent;vertical-align:middle;margin:2px 0}
+.b-pendiente{background:var(--card);color:var(--muted);border-color:var(--line)}
+.b-aprendizaje{background:var(--info-bg);color:var(--info)}
+.b-refuerzo,.b-roto{background:var(--warn-bg);color:var(--warn)}
+.b-consolidado,.b-ok{background:var(--ok-bg);color:var(--ok)}
+.b-comp{background:var(--warn-bg);color:var(--warn)}
+.b-dud{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+.b-pend{background:var(--card);color:var(--muted);border:1px dashed var(--muted)}
+.b-crit{background:var(--bad-bg);color:var(--bad)}
+.b-demo{background:#eee;color:#444}
+.notice{background:var(--warn-bg);color:var(--ink);border-left:4px solid var(--warn);padding:10px 12px;border-radius:8px}
+.evidence{background:var(--ok-bg);border-left:4px solid var(--ok);padding:10px 12px;border-radius:8px}
+.hint{background:var(--info-bg);padding:8px 12px;border-radius:8px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}.kv dt{color:var(--muted);font-size:.86rem}.kv dd{margin:0}
+.bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden}.bar span{display:block;height:100%;background:var(--pri)}.bar.alt span{background:var(--ok)}
+.progress{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0 14px}.progress span{display:block;height:100%;background:var(--pri)}
+.sess-head{display:flex;justify-content:space-between;align-items:center}
+.q{margin:8px 0}.qprompt{font-size:1.1rem;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.opt{text-align:left;min-height:52px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.expected,.mine{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}.expected{border-color:var(--pri);background:var(--pri-soft)}
+.criteria label{display:flex;gap:10px;align-items:flex-start;font-weight:400;min-height:44px}.criteria input{margin-top:3px;flex:none}
+.criteria.crit legend{color:var(--bad)}
+.checklist{list-style:none;padding:0}.checklist label{display:flex;gap:10px;align-items:flex-start;font-weight:400}.checklist input{flex:none;margin-top:3px}
+.fb{border-radius:12px;padding:12px;margin:12px 0}.fb.ok{background:var(--ok-bg)}.fb.no{background:var(--warn-bg)}
+.qrow,.prow,.src,.video,.fsec,.missed{border-top:1px solid var(--line);padding:10px 0}
+.thumb{max-width:100%;max-height:220px;border-radius:8px;display:block;margin:6px 0}
+img.full{max-width:100%;border-radius:8px}
+iframe.pdf{width:100%;height:60vh;border:1px solid var(--line);border-radius:8px}
+.player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-top:8px}
+.srctext{white-space:pre-wrap;font-family:inherit;font-size:.9rem;max-height:40vh;overflow:auto;background:var(--bg);padding:8px;border-radius:8px}
+.diagram{margin:0}.svgwrap svg{width:100%;height:auto;max-height:280px}
+.svgwrap text{font-size:13px;fill:var(--ink);font-family:inherit}.svgwrap .t{font-weight:700;font-size:14px}.svgwrap .s{font-size:12px}
+.svgwrap .f1{fill:#cfe6df;stroke:var(--pri)}.svgwrap .f2{fill:#dbe5f6;stroke:var(--info)}.svgwrap .f3{fill:#f6e7c8;stroke:var(--warn)}
+@media (prefers-color-scheme:dark){.svgwrap .f1{fill:#1f3a33}.svgwrap .f2{fill:#1d2a44}.svgwrap .f3{fill:#3a2e10}}
+.svgwrap .ln{stroke:var(--ink);stroke-width:1.6;fill:none}.svgwrap .thick{stroke-width:5;stroke-linecap:round}.svgwrap .dash{stroke-dasharray:5 4}
+.svgwrap .num{display:none}.svgwrap .num circle{fill:var(--ink)}.svgwrap .num text{fill:var(--card);font-weight:700}
+.hidden-labels .svgwrap .lbl{display:none}.hidden-labels .svgwrap .num{display:inline}
+.dgquiz label{display:flex;align-items:center;gap:10px}.dgquiz input{margin:0}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:62px;font-size:.72rem;text-decoration:none;color:var(--muted);font-weight:600}
+nav.tabs a .i{font-size:1.25rem;line-height:1}
+nav.tabs a[aria-current=page]{color:var(--pri);box-shadow:inset 0 3px 0 var(--pri)}
+body.in-session nav.tabs{display:none}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:.9rem;padding:6px 12px;border-radius:999px;background:var(--pri-soft);color:var(--pri)}.timer.break{background:var(--ok-bg);color:var(--ok)}
+#timeBanner{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;background:var(--card);border:2px solid var(--pri);border-radius:var(--r);padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.18);max-width:616px;margin:0 auto}
+#breakOverlay{position:fixed;inset:0;z-index:30;background:rgba(10,20,17,.85);display:flex;align-items:center;justify-content:center;padding:20px}
+.break-box{background:var(--card);border-radius:var(--r);padding:22px;max-width:480px;width:100%}
+#modal{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+#modal .modal-body{background:var(--card);width:100%;max-width:640px;max-height:90vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:50;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;max-width:600px;margin:0 auto;text-align:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<a class="sr" href="#view">Saltar al contenido</a>
+<header class="top"><span class="brand">Paso a Paso · Enfermería</span><span id="timer" class="timer" hidden aria-live="off"></span></header>
+<main id="view" tabindex="-1"><p class="muted">Cargando…</p></main>
+<nav class="tabs" aria-label="Secciones">
+  <a href="#/hoy"><span class="i" aria-hidden="true">◎</span>Hoy</a>
+  <a href="#/temas"><span class="i" aria-hidden="true">☰</span>Temas</a>
+  <a href="#/progreso"><span class="i" aria-hidden="true">▲</span>Progreso</a>
+  <a href="#/simulacro"><span class="i" aria-hidden="true">✎</span>Simulacro</a>
+  <a href="#/ajustes"><span class="i" aria-hidden="true">⚙</span>Ajustes</a>
+</nav>
+<div id="timeBanner" role="status" aria-live="polite" hidden></div>
+<div id="breakOverlay" role="dialog" aria-modal="true" aria-label="Descanso" hidden></div>
+<div id="modal" role="dialog" aria-modal="true" hidden><div class="modal-body"></div></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script>
+/* Paso a Paso · Enfermería — contenido inicial.
+   Niveles de validación:
+   - 'transcripcion': transcripción provisional del programa (fotos).
+   - 'complementario': contenido fuera del apunte, pendiente de validar con la cátedra.
+   - 'pendiente': falta material; no se inventa.
+   Nada de este archivo está validado por la cátedra. */
+(function (P) {
+  'use strict';
+
+  const blocks = [
+    { n: 1, title: 'Aspectos generales', items: ['Clínica médica', 'Enfermería hospitalaria y ambulatoria', 'Semiología', 'Signos y síntomas', 'Etiología', 'Historia natural de la enfermedad', 'Teorías de enfermería y Virginia Henderson'] },
+    { n: 2, title: 'Proceso de Atención de Enfermería', items: ['Valoración', 'Diagnóstico', 'Planificación', 'Ejecución', 'Evaluación', 'Aplicación al individuo, familia y comunidad'] },
+    { n: 3, title: 'Medio interno · Adulto mayor', items: ['Componentes y compartimientos', 'Homeostasis', 'Fenómenos fisicoquímicos', 'Sobrehidratación y deshidratación', 'Adulto mayor: valoración y cuidados', 'Cambios físicos, psicológicos y sociales'] },
+    { n: 4, title: 'Afecciones gastrointestinales', items: ['Semiología digestiva', 'Gastritis', 'Esofagitis', 'Estudios diagnósticos y participación de enfermería', 'Resto del bloque: pendiente de verificar'], partial: true },
+    { n: 5, title: 'Endocrinas y metabólicas', items: ['Diabetes mellitus: tipos, manifestaciones, diagnóstico, tratamiento, autocuidado y educación', 'Hipertiroidismo', 'Hipotiroidismo'] },
+    { n: 6, title: 'Hepáticas', items: ['Hígado y vías biliares', 'Función hepática', 'Hepatitis', 'Estudios, preparación y cuidados'] },
+    { n: 7, title: 'Respiratorias', items: ['Valoración y métodos diagnósticos', 'Espirometría', 'Radiografía', 'Broncoscopia', 'Pleuresía', 'Bronquitis', 'Asma', 'Enfisema', 'Bronquiectasias', 'Neumonía', 'Tuberculosis'] },
+    { n: 8, title: 'Cardiovasculares', items: ['Factores de riesgo', 'Prevención', 'Insuficiencia cardíaca', 'Hipertensión arterial'] },
+    { n: 9, title: 'Sistema inmunitario y colagenopatías', items: ['Bases del sistema inmunitario', 'Artritis reumatoidea', 'Lupus eritematoso', 'Fiebre reumática'] },
+    { n: 10, title: 'Hoja faltante', items: [], missing: true }
+  ];
+
+  // Unidades de estudio (lo que se planifica y se evalúa)
+  const units = [
+    { id: 'gen', block: 1, title: 'Aspectos generales y Virginia Henderson', short: 'Generales y Henderson', est: 120, diagram: null, diseases: [] },
+    { id: 'pae', block: 2, title: 'Proceso de Atención de Enfermería (PAE)', short: 'PAE', est: 90, diagram: 'pae', diseases: [] },
+    { id: 'mi', block: 3, title: 'Medio interno', short: 'Medio interno', est: 90, diagram: 'liquidos', diseases: ['Deshidratación', 'Sobrehidratación'] },
+    { id: 'am', block: 3, title: 'Adulto mayor', short: 'Adulto mayor', est: 60, diagram: null, diseases: [] },
+    { id: 'dm', block: 5, title: 'Diabetes mellitus', short: 'Diabetes', est: 150, diagram: 'glucemia', diseases: ['Diabetes mellitus'] },
+    { id: 'tir', block: 5, title: 'Hipertiroidismo e hipotiroidismo', short: 'Tiroides', est: 90, diagram: 'tiroides', diseases: ['Hipertiroidismo', 'Hipotiroidismo'] },
+    { id: 'dig', block: 4, title: 'Afecciones gastrointestinales', short: 'Digestivo', est: 90, diagram: null, diseases: ['Gastritis', 'Esofagitis / reflujo'], partial: true },
+    { id: 'hep', block: 6, title: 'Afecciones hepáticas', short: 'Hepáticas', est: 120, diagram: 'higado', diseases: ['Hepatitis'] },
+    { id: 'resp1', block: 7, title: 'Respiratorio: valoración, estudios y obstructivas', short: 'Resp. obstructivo', est: 150, diagram: 'alveolos', diseases: ['Asma', 'Enfisema', 'Bronquitis', 'Bronquiectasias'] },
+    { id: 'resp2', block: 7, title: 'Respiratorio: neumonía, tuberculosis y pleuresía', short: 'Neumonía y TB', est: 120, diagram: 'alveolos', diseases: ['Neumonía', 'Tuberculosis', 'Pleuresía'] },
+    { id: 'cv', block: 8, title: 'Cardiovasculares', short: 'Cardiovascular', est: 150, diagram: 'corazon', diseases: ['Insuficiencia cardíaca', 'Hipertensión arterial'] },
+    { id: 'inm', block: 9, title: 'Sistema inmunitario y colagenopatías', short: 'Inmunidad', est: 120, diagram: 'inmune', diseases: ['Artritis reumatoidea', 'Lupus eritematoso', 'Fiebre reumática'] },
+    { id: 'falt', block: 10, title: 'Hoja faltante del programa', short: 'Hoja faltante', est: 120, diagram: null, diseases: [], missing: true }
+  ];
+
+  const diseaseSections = [
+    'Definición', 'Causas y factores de riesgo', 'Fisiopatología', 'Signos y síntomas',
+    'Diagnóstico y preparación para estudios', 'Principios de tratamiento',
+    'Enfermería: valoración, prioridades, intervenciones, educación y evaluación'
+  ];
+
+  // Plan propuesto (editable)
+  const plan = [
+    { date: '2026-11-28', units: ['gen'], kind: 'estudio' },
+    { date: '2026-11-29', units: ['pae', 'mi', 'am'], kind: 'estudio' },
+    { date: '2026-11-30', units: ['dm'], kind: 'estudio' },
+    { date: '2026-12-01', units: ['tir', 'dig'], kind: 'estudio' },
+    { date: '2026-12-02', units: ['hep'], kind: 'estudio' },
+    { date: '2026-12-03', units: ['resp1'], kind: 'estudio' },
+    { date: '2026-12-04', units: ['resp2'], kind: 'estudio' },
+    { date: '2026-12-05', units: ['cv'], kind: 'estudio' },
+    { date: '2026-12-06', units: ['inm'], kind: 'estudio' },
+    { date: '2026-12-07', units: ['falt'], kind: 'recuperacion' },
+    { date: '2026-12-08', units: [], kind: 'simulacro' },
+    { date: '2026-12-09', units: [], kind: 'simulacro2' },
+    { date: '2026-12-10', units: [], kind: 'repaso' }
+  ];
+
+  // Videos preseleccionados: NO verificados. 'meta' = título/canal recuperados de metadatos.
+  const videos = [
+    { id: 'gDXoDaYyQUU', unit: 'gen', topic: 'Virginia Henderson: modelo de las 14 necesidades', author: 'Psic. Ana Peralta', check: 'seleccionado',
+      observe: 'Cómo define la independencia y las 14 necesidades. Ojo: incluye una adaptación para su curso; contrastá con tu apunte.',
+      covers: 'Teorías de enfermería · Virginia Henderson', missing: 'Semiología, etiología e historia natural de la enfermedad.' },
+    { id: 'R63MWdyg3Qc', unit: 'mi', topic: 'Homeostasis', author: 'Fisiología, Facultad de Medicina UNAM', check: 'seleccionado',
+      observe: 'Concepto de medio interno y retroalimentación negativa con un ejemplo.',
+      covers: 'Homeostasis', missing: 'Compartimientos, fenómenos fisicoquímicos, deshidratación y sobrehidratación.' },
+    { id: '8yK_WChvSCU', unit: 'dm', topic: 'Fisiopatología de la diabetes mellitus', author: 'Eric Crocci, UNLP', check: 'seleccionado',
+      observe: 'Diferencia entre déficit de insulina y resistencia a la insulina.',
+      covers: 'Fisiopatología y tipos', missing: 'Tratamiento, cuidados, autocuidado y educación: completar con material de cátedra.' },
+    { id: 'sPyDJRGB1eI', unit: 'tir', topic: 'Hipertiroidismo', author: 'Dr. Alberto Sanagustín', check: 'meta',
+      metaTitle: 'HIPERTIROIDISMO (causas, síntomas, diagnóstico, fisiopatología y tratamiento)',
+      observe: 'Signos por exceso de hormona tiroidea y cómo se interpreta TSH/T4.',
+      covers: 'Hipertiroidismo', missing: 'Hipotiroidismo y cuidados de enfermería.' },
+    { id: 'Z48htX6DAhU', unit: 'dig', topic: 'Reflujo gastroesofágico', author: 'Dr. Alberto Sanagustín', check: 'seleccionado',
+      observe: 'Mecanismo del reflujo y relación con la esofagitis.',
+      covers: 'Recurso parcial del bloque digestivo (esofagitis/reflujo)', missing: 'Gastritis, semiología digestiva y estudios.' },
+    { id: '_t8BI95PCH0', unit: 'hep', topic: 'Hepatitis', author: 'Hospital Clínic de Barcelona', check: 'seleccionado',
+      observe: 'Introducción y experiencia del paciente.',
+      covers: 'Hepatitis (introducción)', missing: 'Función hepática, estudios, preparación y cuidados.' },
+    { id: 'V4GZM5fZhMg', unit: 'resp1', topic: 'EPOC', author: 'Hospital Clínic de Barcelona', check: 'seleccionado',
+      observe: 'Causas, síntomas persistentes y por qué la obstrucción no es totalmente reversible.',
+      covers: 'Enfisema y bronquitis (EPOC)', missing: 'Asma, bronquiectasias y estudios diagnósticos.' },
+    { id: 'unPD7GH1ANs', unit: 'resp2', topic: 'Neumonía', author: 'Hospital Clínic de Barcelona', check: 'seleccionado',
+      observe: 'Síntomas, signos de alarma y prevención.',
+      covers: 'Neumonía', missing: 'Tuberculosis y pleuresía.' },
+    { id: 'LR_Hwy5ngfo', unit: 'cv', topic: 'Insuficiencia cardíaca', author: 'Eric Crocci, UNLP', check: 'seleccionado',
+      observe: 'Diferencia entre congestión pulmonar y sistémica.',
+      covers: 'Insuficiencia cardíaca', missing: 'Cuidados y educación de enfermería.' },
+    { id: 'zlGXYq0Obsk', unit: 'cv', topic: 'Hipertensión arterial', author: 'Alejandra Yeves, UNLP', check: 'seleccionado',
+      observe: 'Definición, factores de riesgo y daño de órgano blanco.',
+      covers: 'Hipertensión arterial', missing: 'Técnica de toma de presión y educación.' },
+    { id: 't2QV1qVKMUc', unit: 'inm', topic: 'Enfermedades autoinmunes', author: 'Fundación Valle del Lili', check: 'seleccionado',
+      observe: 'Priorizá artritis reumatoidea y lupus; Sjögren es complementario.',
+      covers: 'Artritis reumatoidea y lupus', missing: 'Bases del sistema inmunitario y fiebre reumática.' }
+  ];
+
+  const pendingResources = ['PAE', 'Adulto mayor', 'Hipotiroidismo', 'Asma', 'Tuberculosis', 'Fiebre reumática', 'Estudios diagnósticos'];
+
+  /* Banco de preguntas COMPLEMENTARIO: escrito para la app, no validado por la cátedra.
+     'ref' indica dónde validarlo, no una cita textual. */
+  const R = {
+    brunner: 'Brunner y Suddarth, Enfermería medicoquirúrgica (capítulo correspondiente)',
+    henderson: 'Henderson V., Principios básicos de los cuidados de enfermería (CIE)',
+    nanda: 'NANDA-I, Diagnósticos enfermeros (edición vigente)',
+    leavell: 'Leavell y Clark, historia natural de la enfermedad',
+    ada: 'American Diabetes Association, Standards of Care in Diabetes (edición vigente)',
+    gina: 'GINA, Global Strategy for Asthma (edición vigente)',
+    gold: 'GOLD, Global Strategy for COPD (edición vigente)',
+    tb: 'Ministerio de Salud de la Nación, guía de tuberculosis / OMS',
+    fisio: 'Guyton y Hall o Silverthorn, Fisiología (líquidos corporales y homeostasis)'
+  };
+
+  const q = [];
+  function add(o) { o.level = 'complementario'; q.push(o); }
+
+  // ---------- Aspectos generales ----------
+  add({ id: 'g1', unit: 'gen', concept: 'signo-sintoma', type: 'short',
+    prompt: '¿Qué diferencia hay entre un signo y un síntoma? Dá un ejemplo de cada uno.',
+    hint: 'Pensá quién lo percibe: la persona o quien la examina.',
+    expected: 'Signo: manifestación objetiva que observa o mide quien examina (fiebre medida, taquicardia, ictericia). Síntoma: manifestación subjetiva que refiere la persona (dolor, náuseas, mareo).',
+    criteria: ['Define el signo como objetivo / observable o medible', 'Define el síntoma como subjetivo / referido por la persona', 'Da un ejemplo correcto de cada uno'],
+    explanation: 'La semiología distingue lo que la persona siente (síntoma) de lo que puede comprobarse al examinar (signo).', ref: R.brunner });
+  add({ id: 'g1b', unit: 'gen', concept: 'signo-sintoma', type: 'mc',
+    prompt: 'Una paciente refiere que “le falta el aire”. Esa manifestación es…',
+    options: ['Un síntoma', 'Un signo', 'Un síndrome', 'La etiología'], answer: 0,
+    explanation: 'La disnea referida es subjetiva: es un síntoma. Una frecuencia respiratoria medida de 28/min sería un signo.', ref: R.brunner });
+  add({ id: 'g2', unit: 'gen', concept: 'etiologia', type: 'mc',
+    prompt: 'La etiología estudia…',
+    options: ['Las causas de la enfermedad', 'Los signos de la enfermedad', 'El pronóstico', 'El tratamiento'], answer: 0,
+    explanation: 'Etiología = estudio de las causas. Los signos y síntomas pertenecen a la semiología.', ref: R.brunner });
+  add({ id: 'g3', unit: 'gen', concept: 'historia-natural', type: 'short',
+    prompt: 'Nombrá los dos períodos de la historia natural de la enfermedad y un nivel de prevención que corresponda a cada uno.',
+    expected: 'Período prepatogénico → prevención primaria (promoción de la salud y protección específica, ej. vacunas). Período patogénico → prevención secundaria (diagnóstico precoz y tratamiento oportuno) y terciaria (limitar el daño y rehabilitar).',
+    criteria: ['Nombra el período prepatogénico', 'Nombra el período patogénico', 'Asocia la prevención primaria al prepatogénico', 'Asocia la secundaria o terciaria al patogénico'],
+    explanation: 'El modelo de Leavell y Clark ubica los niveles de prevención según el momento de la historia natural.', ref: R.leavell });
+  add({ id: 'g4', unit: 'gen', concept: 'henderson-necesidades', type: 'short',
+    prompt: 'Según Virginia Henderson, ¿cuántas necesidades básicas hay? Nombrá al menos cinco.',
+    hint: 'Empezá por las fisiológicas: respirar, comer…',
+    expected: 'Son 14: respirar normalmente; comer y beber; eliminar; moverse y mantener la postura; dormir y descansar; vestirse y desvestirse; mantener la temperatura; higiene y protección de la piel; evitar peligros; comunicarse; vivir según creencias y valores; trabajar y realizarse; actividades recreativas; aprender.',
+    criteria: ['Indica que son 14', 'Nombra al menos cinco correctamente'],
+    explanation: 'El modelo organiza la valoración en 14 necesidades; la dependencia en cualquiera orienta los cuidados.', ref: R.henderson });
+  add({ id: 'g5', unit: 'gen', concept: 'henderson-rol', type: 'mc',
+    prompt: 'En el modelo de Henderson, la función propia de enfermería es…',
+    options: ['Asistir a la persona en las actividades que haría sola si tuviera la fuerza, la voluntad o el conocimiento, ayudándola a ganar independencia', 'Diagnosticar enfermedades y prescribir tratamientos', 'Cumplir exclusivamente las indicaciones médicas', 'Atender solo a personas hospitalizadas'], answer: 0,
+    explanation: 'Henderson define el rol de enfermería como suplencia o ayuda orientada a la independencia de la persona, sana o enferma.', ref: R.henderson });
+  add({ id: 'g6', unit: 'gen', concept: 'henderson-fuentes', type: 'short',
+    prompt: '¿Cuáles son las tres fuentes de dificultad (causas de dependencia) que describe Henderson?',
+    expected: 'Falta de fuerza, falta de conocimiento y falta de voluntad.',
+    criteria: ['Fuerza', 'Conocimiento', 'Voluntad'],
+    explanation: 'Identificar la fuente de dificultad orienta la intervención: suplir, enseñar o motivar.', ref: R.henderson });
+
+  // ---------- PAE ----------
+  add({ id: 'p1', unit: 'pae', concept: 'pae-etapas', type: 'short',
+    prompt: 'Enumerá en orden las cinco etapas del PAE.',
+    expected: 'Valoración, diagnóstico, planificación, ejecución y evaluación.',
+    criteria: ['Nombra las cinco etapas', 'Las ordena correctamente'],
+    explanation: 'Es un proceso cíclico: la evaluación puede llevar a revisar la valoración.', ref: R.nanda });
+  add({ id: 'p1b', unit: 'pae', concept: 'pae-etapas', type: 'mc',
+    prompt: '¿En qué etapa del PAE se recogen datos subjetivos y objetivos?',
+    options: ['Valoración', 'Diagnóstico', 'Ejecución', 'Evaluación'], answer: 0,
+    explanation: 'La valoración recoge, valida y organiza datos; el diagnóstico los interpreta.', ref: R.nanda });
+  add({ id: 'p2', unit: 'pae', concept: 'pae-dx', type: 'short',
+    prompt: '¿Qué diferencia hay entre un diagnóstico de enfermería y un diagnóstico médico? Dá un ejemplo.',
+    expected: 'El diagnóstico de enfermería describe la respuesta de la persona, familia o comunidad a un problema de salud o proceso vital, que enfermería aborda de forma independiente (ej. “Patrón respiratorio ineficaz”). El médico identifica la enfermedad (ej. “Neumonía”).',
+    criteria: ['Respuesta humana vs. enfermedad', 'Menciona el abordaje independiente de enfermería', 'Ejemplo correcto'],
+    explanation: 'Dos personas con la misma enfermedad pueden tener diagnósticos de enfermería distintos.', ref: R.nanda });
+  add({ id: 'p3', unit: 'pae', concept: 'pae-objetivos', type: 'short',
+    prompt: '¿Qué características debe tener un objetivo (resultado esperado) en la planificación?',
+    expected: 'Centrado en la persona, observable o medible, realista, con un plazo definido.',
+    criteria: ['Centrado en la persona', 'Medible / observable', 'Realista', 'Con plazo'],
+    explanation: 'Sin un objetivo medible no se puede evaluar si el plan funcionó.', ref: R.nanda });
+  add({ id: 'p4', unit: 'pae', concept: 'pae-evaluacion', type: 'mc',
+    prompt: 'Al evaluar, el objetivo no se cumplió. ¿Qué corresponde?',
+    options: ['Revisar las etapas anteriores y reformular el plan', 'Dar el plan por finalizado', 'Repetir las mismas intervenciones sin cambios', 'Cambiar el diagnóstico médico'], answer: 0,
+    explanation: 'La evaluación retroalimenta el proceso: se revisa la valoración, el diagnóstico o las intervenciones.', ref: R.nanda });
+  add({ id: 'p5', unit: 'pae', concept: 'pae-caso', type: 'case',
+    prompt: 'Caso: mujer de 70 años internada. Refiere que le falta el aire al caminar hasta el baño. FR 26/min, SatO2 91 %, se la ve ansiosa. Proponé un dato de valoración, un diagnóstico de enfermería, un objetivo y dos intervenciones.',
+    expected: 'Valoración: FR, SatO2, disnea de esfuerzo, uso de músculos accesorios. Diagnóstico: Intolerancia a la actividad r/c desequilibrio entre aporte y demanda de oxígeno m/p disnea al esfuerzo. Objetivo: en 48 h deambulará hasta el baño con FR y SatO2 dentro de los valores indicados. Intervenciones: posición semisentada, oxígeno según indicación médica, planificar actividades con descansos, controlar signos vitales y saturación, enseñar respiración controlada.',
+    criteria: ['Dato de valoración pertinente', 'Diagnóstico en formato problema + relacionado con + manifestado por', 'Objetivo medible y con plazo', 'Dos intervenciones pertinentes', 'Incluye control de saturación / signos vitales'],
+    critical: true, pitfalls: ['No controlar la saturación ni los signos vitales ante disnea', 'Indicar oxígeno sin indicación médica o sin control'],
+    explanation: 'El caso integra las etapas: lo valorado sostiene el diagnóstico y el objetivo permite evaluar.', ref: R.nanda });
+
+  // ---------- Medio interno ----------
+  add({ id: 'm1', unit: 'mi', concept: 'act', type: 'short',
+    prompt: 'En un adulto, ¿qué porcentaje aproximado del peso es agua y cómo se reparte entre los compartimientos?',
+    expected: 'Alrededor del 60 % del peso. Dos tercios intracelular (≈40 % del peso) y un tercio extracelular (≈20 %): intersticial ≈15 % y plasma ≈5 %. Varía con la edad, el sexo y la grasa corporal.',
+    criteria: ['≈60 % del peso', '2/3 intracelular', '1/3 extracelular', 'Divide extracelular en intersticial y plasma'],
+    explanation: 'Los valores son aproximados; en adultos mayores el agua corporal es menor.', ref: R.fisio, diagram: 'liquidos' });
+  add({ id: 'm1b', unit: 'mi', concept: 'act', type: 'mc',
+    prompt: 'El líquido intracelular representa aproximadamente…',
+    options: ['Dos tercios del agua corporal total', 'Un tercio del agua corporal total', 'La mitad del plasma', 'El 5 % del peso'], answer: 0,
+    explanation: 'El intracelular es el mayor compartimiento (≈2/3). El plasma es ≈5 % del peso.', ref: R.fisio });
+  add({ id: 'm2', unit: 'mi', concept: 'homeostasis', type: 'short',
+    prompt: 'Definí homeostasis y explicá la retroalimentación negativa con un ejemplo.',
+    expected: 'Homeostasis: mantenimiento relativamente constante del medio interno. Retroalimentación negativa: la respuesta se opone al cambio (ej. sube la glucemia → se libera insulina → baja la glucemia).',
+    criteria: ['Define homeostasis como estabilidad relativa del medio interno', 'Explica que la respuesta se opone al cambio', 'Ejemplo correcto'],
+    explanation: 'La mayoría de los sistemas de control fisiológico funcionan por retroalimentación negativa.', ref: R.fisio });
+  add({ id: 'm3', unit: 'mi', concept: 'osmosis', type: 'mc',
+    prompt: 'La ósmosis es el movimiento de…',
+    options: ['Agua a través de una membrana semipermeable hacia donde hay mayor concentración de solutos', 'Solutos desde donde hay más concentración hacia donde hay menos', 'Sustancias con gasto de energía (ATP)', 'Líquido por diferencia de presión hidrostática'], answer: 0,
+    explanation: 'En la ósmosis se mueve el agua; en la difusión se mueven los solutos a favor de su gradiente.', ref: R.fisio });
+  add({ id: 'm3b', unit: 'mi', concept: 'osmosis', type: 'short',
+    prompt: 'Explicá con tus palabras la diferencia entre ósmosis y difusión.',
+    expected: 'Ósmosis: pasa agua a través de una membrana semipermeable hacia el lado con más solutos. Difusión: pasan solutos (o gases) desde donde hay mayor concentración hacia donde hay menor, sin gasto de energía.',
+    criteria: ['Ósmosis = movimiento de agua', 'Difusión = movimiento de solutos a favor del gradiente'],
+    explanation: 'Ambos son pasivos; cambia qué se mueve.', ref: R.fisio });
+  add({ id: 'm4', unit: 'mi', concept: 'deshidratacion', type: 'short',
+    prompt: 'Nombrá cuatro signos o síntomas de deshidratación y dos controles de enfermería.',
+    expected: 'Sed, mucosas secas, oliguria u orina concentrada, taquicardia, hipotensión, pliegue cutáneo persistente, pérdida de peso, alteración de la conciencia. Controles: balance de ingresos y egresos, peso diario, signos vitales, diuresis, estado de mucosas y de conciencia.',
+    criteria: ['Al menos cuatro manifestaciones correctas', 'Al menos dos controles pertinentes (balance, peso, signos vitales, diuresis)'],
+    explanation: 'El balance hídrico y el peso diario permiten seguir la evolución objetivamente.', ref: R.brunner });
+  add({ id: 'm5', unit: 'mi', concept: 'sobrehidratacion', type: 'mc',
+    prompt: '¿Cuál de estos hallazgos sugiere sobrehidratación?',
+    options: ['Edemas y aumento rápido de peso', 'Mucosas secas', 'Pliegue cutáneo persistente', 'Orina muy concentrada'], answer: 0,
+    explanation: 'La sobrecarga de volumen puede dar edemas, aumento de peso, ingurgitación yugular y crepitantes.', ref: R.brunner });
+
+  // ---------- Adulto mayor ----------
+  add({ id: 'a1', unit: 'am', concept: 'am-cambios', type: 'short',
+    prompt: 'Mencioná un cambio físico, uno psicológico y uno social frecuentes en el adulto mayor.',
+    expected: 'Físico: menor masa muscular, menor agudeza visual o auditiva, menos agua corporal, piel más fina. Psicológico: enlentecimiento del procesamiento, adaptación a pérdidas. Social: jubilación, cambio de roles, riesgo de aislamiento.',
+    criteria: ['Cambio físico correcto', 'Cambio psicológico correcto', 'Cambio social correcto'],
+    explanation: 'La valoración del adulto mayor es integral: física, psicológica y social.', ref: R.brunner });
+  add({ id: 'a2', unit: 'am', concept: 'am-caidas', type: 'short',
+    prompt: 'Nombrá tres medidas de enfermería para prevenir caídas en un adulto mayor internado.',
+    expected: 'Valorar el riesgo con una escala, cama baja y frenada, timbre al alcance, buena iluminación, calzado antideslizante, acompañar la deambulación, revisar fármacos que causen mareo o hipotensión.',
+    criteria: ['Valora el riesgo', 'Dos medidas ambientales o de acompañamiento pertinentes', 'Considera fármacos u ortostatismo'],
+    explanation: 'Las caídas combinan factores de la persona, del entorno y de la medicación.', ref: R.brunner });
+  add({ id: 'a3', unit: 'am', concept: 'am-deshidratacion', type: 'mc',
+    prompt: '¿Por qué el adulto mayor tiene más riesgo de deshidratación?',
+    options: ['Tiene menos agua corporal y menor sensación de sed', 'Tiene más agua corporal', 'Orina menos siempre', 'Tiene mayor sensación de sed'], answer: 0,
+    explanation: 'Menor agua total y menor percepción de sed favorecen la deshidratación.', ref: R.fisio });
+
+  // ---------- Diabetes ----------
+  add({ id: 'd1', unit: 'dm', concept: 'dm-tipos', type: 'short',
+    prompt: 'Diferenciá la diabetes tipo 1 y la tipo 2 según su mecanismo principal.',
+    expected: 'Tipo 1: destrucción autoinmune de las células beta → déficit absoluto de insulina; requiere insulina. Tipo 2: resistencia a la insulina con déficit relativo y progresivo de secreción; asociada a sobrepeso, sedentarismo y antecedentes familiares.',
+    criteria: ['Tipo 1: déficit absoluto por destrucción de células beta', 'Tipo 2: resistencia a la insulina / déficit relativo', 'Menciona factores asociados o necesidad de insulina'],
+    explanation: 'El mecanismo explica el tratamiento: la tipo 1 siempre necesita insulina.', ref: R.ada, diagram: 'glucemia' });
+  add({ id: 'd1b', unit: 'dm', concept: 'dm-tipos', type: 'mc',
+    prompt: 'La resistencia a la insulina es el mecanismo central de…',
+    options: ['La diabetes tipo 2', 'La diabetes tipo 1', 'El hipotiroidismo', 'La hipoglucemia'], answer: 0,
+    explanation: 'En la tipo 2 predomina la resistencia; en la tipo 1, la falta de producción.', ref: R.ada });
+  add({ id: 'd2', unit: 'dm', concept: 'dm-dx', type: 'short',
+    prompt: 'Nombrá los criterios de laboratorio para diagnosticar diabetes.',
+    expected: 'Glucemia en ayunas ≥126 mg/dL; glucemia ≥200 mg/dL a las 2 h de una sobrecarga oral de 75 g; HbA1c ≥6,5 %; glucemia al azar ≥200 mg/dL con síntomas clásicos. Sin síntomas, se confirma con una segunda determinación.',
+    criteria: ['Ayunas ≥126 mg/dL', 'PTOG 2 h ≥200 mg/dL', 'HbA1c ≥6,5 %', 'Azar ≥200 con síntomas', 'Confirmación si no hay síntomas'],
+    explanation: 'Verificá con tu apunte: los criterios pueden presentarse con matices según la guía usada.', ref: R.ada });
+  add({ id: 'd3', unit: 'dm', concept: 'dm-sintomas', type: 'mc',
+    prompt: '¿Cuál de estos grupos corresponde a síntomas clásicos de hiperglucemia?',
+    options: ['Poliuria, polidipsia, polifagia y pérdida de peso', 'Bradicardia, frío y constipación', 'Sudoración, temblor y confusión', 'Fiebre, tos y expectoración'], answer: 0,
+    explanation: 'Sudoración, temblor y confusión sugieren hipoglucemia; no confundirlas.', ref: R.ada });
+  add({ id: 'd4', unit: 'dm', concept: 'hipoglucemia', type: 'case',
+    prompt: 'Caso: paciente con diabetes tratado con insulina, sudoroso, tembloroso y algo confuso, pero puede tragar. Glucemia capilar 58 mg/dL. ¿Qué hacés y en qué orden?',
+    expected: 'Reconocer hipoglucemia (<70 mg/dL). Consciente y con deglución conservada: dar 15–20 g de hidratos de carbono de absorción rápida (jugo, azúcar disuelta, tabletas de glucosa). Recontrolar a los 15 min y repetir si sigue <70. Al normalizarse, colación si falta para la comida. Avisar al médico y registrar. Si no puede tragar o pierde la conciencia: nada por boca; glucosa endovenosa o glucagón según indicación o protocolo.',
+    criteria: ['Reconoce hipoglucemia', 'Da 15–20 g de hidratos de absorción rápida por boca porque puede tragar', 'Recontrola a los 15 minutos', 'Avisa y registra', 'Diferencia la conducta si no puede tragar'],
+    critical: true, pitfalls: ['Administrar insulina', 'Dar algo por boca a una persona que no puede tragar o está inconsciente', 'No recontrolar la glucemia'],
+    explanation: 'Es la “regla 15-15”. La hipoglucemia es una urgencia: tratarla primero y después buscar la causa.', ref: R.ada });
+  add({ id: 'd4b', unit: 'dm', concept: 'hipoglucemia', type: 'mc',
+    prompt: 'Un paciente con diabetes está inconsciente y su glucemia capilar es 40 mg/dL. ¿Qué NO se debe hacer?',
+    options: ['Darle líquidos azucarados por boca', 'Pedir ayuda y avisar al médico', 'Preparar glucosa endovenosa o glucagón según indicación', 'Controlar vía aérea y signos vitales'], answer: 0,
+    critical: true, pitfalls: ['Elegir dar líquidos por boca a un paciente inconsciente'],
+    explanation: 'Por boca hay riesgo de aspiración. Se trata por vía endovenosa o con glucagón según indicación.', ref: R.ada });
+  add({ id: 'd5', unit: 'dm', concept: 'dm-educacion', type: 'short',
+    prompt: 'Nombrá cuatro temas de educación para el autocuidado de una persona con diabetes.',
+    expected: 'Automonitoreo de glucemia; técnica y rotación de sitios de insulina; reconocer y tratar hipo e hiperglucemia; plan alimentario; actividad física; cuidado diario de los pies; adherencia y controles periódicos (ojos, riñón); qué hacer en días de enfermedad.',
+    criteria: ['Automonitoreo', 'Insulina o medicación (técnica, horarios)', 'Hipo/hiperglucemia', 'Pies, alimentación o actividad física'],
+    explanation: 'La educación busca que la persona gane independencia en su cuidado (enlace con Henderson).', ref: R.ada });
+  add({ id: 'd6', unit: 'dm', concept: 'dm-pies', type: 'mc',
+    prompt: 'En el cuidado de los pies de una persona con diabetes, ¿qué se recomienda?',
+    options: ['Inspeccionarlos a diario y secar bien entre los dedos', 'Calentarlos con bolsa de agua caliente', 'Caminar descalzo para fortalecerlos', 'Cortar callos con elementos filosos'], answer: 0,
+    explanation: 'Por la neuropatía, puede no sentir quemaduras ni heridas: inspección diaria y protección.', ref: R.ada });
+
+  // ---------- Tiroides ----------
+  add({ id: 'h1', unit: 'tir', concept: 'eje-tiroideo', type: 'short',
+    prompt: 'Explicá el eje hipotálamo–hipófisis–tiroides y su retroalimentación.',
+    expected: 'El hipotálamo libera TRH → la hipófisis libera TSH → la tiroides produce T3 y T4. Cuando T3/T4 aumentan, inhiben la liberación de TRH y TSH (retroalimentación negativa).',
+    criteria: ['TRH → TSH → T3/T4 en orden', 'Retroalimentación negativa de T3/T4'],
+    explanation: 'Entender el eje permite interpretar el laboratorio: TSH alta suele indicar tiroides que produce poco.', ref: R.fisio, diagram: 'tiroides' });
+  add({ id: 'h2', unit: 'tir', concept: 'hiper-vs-hipo', type: 'short',
+    prompt: 'Compará hipertiroidismo e hipotiroidismo: dos signos o síntomas de cada uno.',
+    expected: 'Hipertiroidismo: taquicardia/palpitaciones, pérdida de peso con apetito aumentado, intolerancia al calor, sudoración, temblor, nerviosismo, exoftalmos (Graves). Hipotiroidismo: bradicardia, aumento de peso, intolerancia al frío, piel seca, constipación, cansancio, enlentecimiento.',
+    criteria: ['Dos manifestaciones correctas de hipertiroidismo', 'Dos manifestaciones correctas de hipotiroidismo', 'No las mezcla'],
+    explanation: 'Truco: el hiper “acelera” el metabolismo; el hipo lo “enlentece”.', ref: R.brunner });
+  add({ id: 'h3', unit: 'tir', concept: 'tir-lab', type: 'mc',
+    prompt: 'En el hipertiroidismo primario, el laboratorio típico muestra…',
+    options: ['TSH baja y T4 libre alta', 'TSH alta y T4 libre baja', 'TSH alta y T4 libre alta', 'TSH y T4 normales'], answer: 0,
+    explanation: 'El exceso de T4 frena la hipófisis: la TSH baja.', ref: R.fisio });
+  add({ id: 'h3b', unit: 'tir', concept: 'tir-lab', type: 'mc',
+    prompt: 'En el hipotiroidismo primario, el laboratorio típico muestra…',
+    options: ['TSH alta y T4 libre baja', 'TSH baja y T4 libre alta', 'TSH baja y T4 libre baja', 'TSH y T4 altas'], answer: 0,
+    explanation: 'Con poca T4 no hay freno: la hipófisis aumenta la TSH.', ref: R.fisio });
+  add({ id: 'h4', unit: 'tir', concept: 'levotiroxina', type: 'short',
+    prompt: 'Nombrá dos indicaciones de educación para una persona con hipotiroidismo tratada con levotiroxina.',
+    expected: 'Tomarla en ayunas, todos los días a la misma hora, separada de alimentos y de otros medicamentos (según indicación); no suspenderla; controles de TSH; consultar ante palpitaciones o nerviosismo (posible exceso).',
+    criteria: ['En ayunas / separada de alimentos', 'Regularidad y no suspender', 'Controles o signos de exceso'],
+    explanation: 'La absorción mejora en ayunas; el tratamiento suele ser crónico.', ref: R.brunner });
+
+  // ---------- Digestivo ----------
+  add({ id: 'dg1', unit: 'dig', concept: 'gastritis', type: 'short',
+    prompt: '¿Qué es la gastritis? Nombrá dos causas frecuentes.',
+    expected: 'Inflamación de la mucosa gástrica. Causas: Helicobacter pylori, antiinflamatorios no esteroides (AINE), alcohol, estrés fisiológico grave.',
+    criteria: ['Inflamación de la mucosa gástrica', 'Dos causas correctas'],
+    explanation: 'Identificar la causa orienta la educación (ej. uso de AINE).', ref: R.brunner });
+  add({ id: 'dg2', unit: 'dig', concept: 'erge', type: 'short',
+    prompt: '¿Qué es el reflujo gastroesofágico y qué relación tiene con la esofagitis?',
+    expected: 'Es el paso del contenido gástrico al esófago; se habla de enfermedad cuando causa síntomas o complicaciones. La esofagitis es la inflamación de la mucosa esofágica, que el reflujo puede provocar.',
+    criteria: ['Define reflujo', 'Define esofagitis como inflamación del esófago', 'Relaciona reflujo como causa posible'],
+    explanation: 'No todo reflujo es enfermedad; importa la frecuencia y si produce daño.', ref: R.brunner });
+  add({ id: 'dg3', unit: 'dig', concept: 'erge-educ', type: 'short',
+    prompt: 'Nombrá tres recomendaciones para una persona con reflujo gastroesofágico.',
+    expected: 'Elevar la cabecera; no acostarse 2–3 h después de comer; comidas fraccionadas; evitar alimentos que empeoren sus síntomas; descenso de peso si corresponde; dejar de fumar; evitar ropa ajustada.',
+    criteria: ['Tres recomendaciones correctas'],
+    explanation: 'Son medidas posturales y de hábitos que reducen el reflujo.', ref: R.brunner });
+  add({ id: 'dg4', unit: 'dig', concept: 'vef', type: 'short',
+    prompt: '¿Qué preparación y cuidados posteriores requiere una videoendoscopía digestiva alta?',
+    expected: 'Antes: ayuno según protocolo, consentimiento informado, retirar prótesis dentales, informar medicación (ej. anticoagulantes), acompañante si hay sedación. Después: nada por boca hasta que vuelva el reflejo de deglución; controlar signos vitales y signos de complicación (dolor intenso, sangrado).',
+    criteria: ['Ayuno', 'Consentimiento', 'Prótesis o medicación', 'Nada por boca hasta recuperar deglución', 'Vigilar complicaciones'],
+    critical: true, pitfalls: ['Dar líquidos antes de que vuelva el reflejo de deglución'],
+    explanation: 'La anestesia faríngea aumenta el riesgo de aspiración. Respetá el protocolo de tu institución.', ref: R.brunner });
+
+  // ---------- Hepáticas ----------
+  add({ id: 'hp1', unit: 'hep', concept: 'higado-funciones', type: 'short',
+    prompt: 'Nombrá cuatro funciones del hígado.',
+    expected: 'Metabolismo de la glucosa (glucógeno), síntesis de proteínas (albúmina, factores de coagulación), producción de bilis, metabolismo de fármacos y del amoníaco (urea), metabolismo de la bilirrubina, almacenamiento de vitaminas y hierro.',
+    criteria: ['Cuatro funciones correctas'],
+    explanation: 'Si falla la síntesis aparecen hipoalbuminemia y alteraciones de la coagulación.', ref: R.brunner, diagram: 'higado' });
+  add({ id: 'hp2', unit: 'hep', concept: 'hepatitis-transmision', type: 'short',
+    prompt: '¿Cómo se transmiten principalmente las hepatitis A, B y C?',
+    expected: 'A: fecal-oral (agua o alimentos contaminados). B: sangre, relaciones sexuales y vertical (perinatal). C: principalmente por sangre (material compartido, pinchazos, transfusiones sin control).',
+    criteria: ['A: fecal-oral', 'B: sangre, sexual y vertical', 'C: sanguínea'],
+    critical: true, pitfalls: ['Omitir la vía sanguínea en B o C (riesgo laboral)'],
+    explanation: 'Define las medidas: higiene en A; bioseguridad y vacunación en B.', ref: R.brunner });
+  add({ id: 'hp3', unit: 'hep', concept: 'hepatitis-vacuna', type: 'mc',
+    prompt: '¿Para qué hepatitis virales hay vacuna disponible?',
+    options: ['A y B', 'B y C', 'Solo C', 'A, B y C'], answer: 0,
+    explanation: 'No hay vacuna para la hepatitis C.', ref: R.brunner });
+  add({ id: 'hp4', unit: 'hep', concept: 'ictericia', type: 'mc',
+    prompt: 'La ictericia se debe al aumento de… y suele observarse primero en…',
+    options: ['Bilirrubina · escleróticas', 'Albúmina · uñas', 'Urea · piel de las manos', 'Glucosa · mucosa oral'], answer: 0,
+    explanation: 'La bilirrubina tiñe piel y mucosas; las escleróticas lo muestran temprano.', ref: R.brunner });
+
+  // ---------- Respiratorio 1 ----------
+  add({ id: 'r1', unit: 'resp1', concept: 'espirometria', type: 'short',
+    prompt: '¿Qué mide la espirometría y qué indicaciones se dan a la persona?',
+    expected: 'Mide volúmenes y flujos (CVF, VEF1 y su relación) y ayuda a identificar patrones obstructivos o restrictivos. Indicaciones: explicar y practicar la maniobra, no fumar antes, evitar comidas copiosas, ropa cómoda, informar el uso de broncodilatadores (puede indicarse suspenderlos).',
+    criteria: ['Mide volúmenes y flujos', 'Sirve para patrón obstructivo/restrictivo', 'Al menos dos indicaciones de preparación'],
+    explanation: 'El resultado depende de la colaboración: la explicación previa es parte del cuidado.', ref: R.brunner });
+  add({ id: 'r2', unit: 'resp1', concept: 'asma-vs-epoc', type: 'short',
+    prompt: 'Diferenciá asma y EPOC: tipo de obstrucción, causa principal y forma de presentación.',
+    expected: 'Asma: inflamación crónica con obstrucción variable y en general reversible; síntomas episódicos con desencadenantes; a menudo comienza en la infancia. EPOC: obstrucción persistente, no totalmente reversible y progresiva; asociada sobre todo al tabaco o humo de biomasa; adultos mayores de 40 con síntomas persistentes.',
+    criteria: ['Reversibilidad: variable en asma vs persistente en EPOC', 'Causa: desencadenantes vs tabaco/humo', 'Presentación: episódica vs persistente'],
+    explanation: 'Práctica intercalada: comparar ayuda a no confundirlas.', ref: R.gina + ' · ' + R.gold, diagram: 'alveolos' });
+  add({ id: 'r3', unit: 'resp1', concept: 'enfisema-bronquitis', type: 'short',
+    prompt: '¿Qué diferencia hay entre enfisema y bronquitis crónica?',
+    expected: 'Enfisema: destrucción de las paredes alveolares, agrandamiento de los espacios aéreos y pérdida de elasticidad. Bronquitis crónica: tos productiva la mayoría de los días al menos 3 meses al año durante 2 años seguidos, por inflamación e hipersecreción bronquial.',
+    criteria: ['Enfisema: daño alveolar', 'Bronquitis: tos productiva crónica con criterio temporal'],
+    explanation: 'Ambas se agrupan dentro de la EPOC.', ref: R.gold });
+  add({ id: 'r4', unit: 'resp1', concept: 'inhalador', type: 'short',
+    prompt: 'Describí los pasos clave para usar un aerosol (inhalador de dosis medida) con aerocámara.',
+    expected: 'Agitar, colocar en la aerocámara, exhalar, sellar la boquilla con los labios, disparar una dosis, inspirar lento y profundo (o 4–6 respiraciones), retener unos 10 s, esperar entre dosis; si es corticoide, enjuagar la boca.',
+    criteria: ['Agitar y una dosis por vez', 'Inspiración lenta y profunda o respiraciones tranquilas', 'Retener la respiración', 'Enjuague si es corticoide'],
+    explanation: 'Una mala técnica es causa frecuente de falta de control.', ref: R.gina });
+  add({ id: 'r5', unit: 'resp1', concept: 'broncoscopia', type: 'mc',
+    prompt: 'Después de una broncoscopia, antes de ofrecer líquidos por boca hay que…',
+    options: ['Comprobar que volvieron los reflejos de deglución y nauseoso', 'Esperar solo 5 minutos', 'Dar agua fría para calmar la garganta', 'Hacer toser a la persona con fuerza'], answer: 0,
+    critical: true, pitfalls: ['Dar líquidos sin comprobar la deglución'],
+    explanation: 'La anestesia local de la faringe aumenta el riesgo de aspiración.', ref: R.brunner });
+  add({ id: 'r6', unit: 'resp1', concept: 'bronquiectasias', type: 'mc',
+    prompt: 'Las bronquiectasias se caracterizan por…',
+    options: ['Dilatación permanente de bronquios con tos y expectoración abundante crónica', 'Obstrucción reversible desencadenada por alérgenos', 'Inflamación de la pleura', 'Destrucción de células beta'], answer: 0,
+    explanation: 'El drenaje de secreciones (kinesioterapia, hidratación) es parte central del cuidado.', ref: R.brunner });
+
+  // ---------- Respiratorio 2 ----------
+  add({ id: 'n1', unit: 'resp2', concept: 'neumonia-clinica', type: 'short',
+    prompt: 'Nombrá signos y síntomas de neumonía. ¿Qué particularidad puede tener en el adulto mayor?',
+    expected: 'Fiebre, escalofríos, tos con expectoración, dolor torácico pleurítico, disnea, taquipnea, crepitantes, taquicardia. En el adulto mayor puede presentarse con confusión y sin fiebre.',
+    criteria: ['Al menos cuatro manifestaciones', 'Presentación atípica en el adulto mayor'],
+    explanation: 'La confusión puede ser la primera señal en personas mayores.', ref: R.brunner });
+  add({ id: 'n2', unit: 'resp2', concept: 'neumonia-enf', type: 'short',
+    prompt: 'Nombrá cuatro intervenciones de enfermería en una persona con neumonía.',
+    expected: 'Controlar signos vitales y saturación; oxígeno según indicación; posición semisentada; hidratación; estimular la tos y las respiraciones profundas; tomar muestras (esputo, hemocultivos) antes del antibiótico si están indicadas; administrar el antibiótico en horario; vigilar signos de deterioro.',
+    criteria: ['Control de signos vitales y saturación', 'Oxigenoterapia según indicación o posición', 'Manejo de secreciones o hidratación', 'Antibiótico o muestras'],
+    explanation: 'Priorizá oxigenación y detección temprana del deterioro.', ref: R.brunner });
+  add({ id: 'tb1', unit: 'resp2', concept: 'tb-transmision', type: 'short',
+    prompt: '¿Cómo se transmite la tuberculosis pulmonar y qué medidas de aislamiento corresponden?',
+    expected: 'Por vía aérea, con núcleos de gotitas (aerosoles) de una persona con TB pulmonar bacilífera. Aislamiento respiratorio: habitación individual bien ventilada (idealmente presión negativa), el personal usa respirador N95; la persona usa barbijo quirúrgico cuando sale o se traslada.',
+    criteria: ['Transmisión aérea por aerosoles', 'Aislamiento respiratorio / habitación individual', 'Respirador N95 para el personal', 'Barbijo quirúrgico para el paciente en traslados'],
+    critical: true, pitfalls: ['Usar solo barbijo quirúrgico el personal', 'No indicar aislamiento'],
+    explanation: 'Es una medida de bioseguridad: el barbijo quirúrgico no protege al personal de aerosoles.', ref: R.tb });
+  add({ id: 'tb2', unit: 'resp2', concept: 'tb-esputo', type: 'short',
+    prompt: '¿Cómo se indica la recolección de esputo para baciloscopía?',
+    expected: 'Primera expectoración de la mañana, en ayunas, enjuagando la boca solo con agua; toser profundo para obtener esputo (no saliva); frasco estéril bien cerrado y rotulado; suelen pedirse muestras seriadas; recolectar en lugar ventilado o al aire libre.',
+    criteria: ['Por la mañana', 'Esputo profundo, no saliva', 'Frasco estéril rotulado', 'Muestras seriadas o lugar ventilado'],
+    explanation: 'Una muestra de saliva puede dar un falso negativo.', ref: R.tb });
+  add({ id: 'tb3', unit: 'resp2', concept: 'tb-tratamiento', type: 'mc',
+    prompt: 'Un aspecto clave del tratamiento de la tuberculosis es…',
+    options: ['Cumplir el esquema completo con varios fármacos, idealmente supervisado', 'Suspenderlo cuando mejoran los síntomas', 'Usar un solo antibiótico para evitar efectos adversos', 'Tomarlo solo si hay fiebre'], answer: 0,
+    explanation: 'El abandono favorece la resistencia. La adherencia es un objetivo central de enfermería.', ref: R.tb });
+  add({ id: 'pl1', unit: 'resp2', concept: 'pleuresia', type: 'mc',
+    prompt: 'El dolor de la pleuresía típicamente…',
+    options: ['Es punzante y aumenta con la inspiración profunda y la tos', 'Es opresivo y se irradia al brazo izquierdo', 'Mejora al respirar profundo', 'Es quemante y retroesternal después de comer'], answer: 0,
+    explanation: 'Es el dolor pleurítico; puede escucharse frote pleural.', ref: R.brunner });
+
+  // ---------- Cardiovascular ----------
+  add({ id: 'c1', unit: 'cv', concept: 'fr-cv', type: 'short',
+    prompt: 'Nombrá factores de riesgo cardiovascular modificables y no modificables.',
+    expected: 'Modificables: hipertensión, tabaquismo, dislipidemia, diabetes, obesidad, sedentarismo, alimentación inadecuada, alcohol. No modificables: edad, sexo, antecedentes familiares.',
+    criteria: ['Al menos tres modificables', 'Al menos dos no modificables'],
+    explanation: 'La prevención actúa sobre los modificables.', ref: R.brunner });
+  add({ id: 'c2', unit: 'cv', concept: 'hta-tecnica', type: 'short',
+    prompt: '¿Cómo se toma correctamente la presión arterial?',
+    expected: 'Reposo 5 min, sentado con la espalda apoyada y las piernas sin cruzar, brazo apoyado a la altura del corazón, manguito del tamaño adecuado, sin café, tabaco ni ejercicio en los 30 min previos, sin hablar, al menos dos mediciones.',
+    criteria: ['Reposo previo', 'Posición y brazo a la altura del corazón', 'Manguito adecuado', 'Evitar café/tabaco y repetir la medición'],
+    explanation: 'Una mala técnica puede sobreestimar o subestimar la presión. Verificá los umbrales diagnósticos que usa tu cátedra.', ref: R.brunner });
+  add({ id: 'c3', unit: 'cv', concept: 'ic-izq-der', type: 'short',
+    prompt: 'Diferenciá manifestaciones de insuficiencia cardíaca izquierda y derecha.',
+    expected: 'Izquierda (congestión pulmonar): disnea, ortopnea, disnea paroxística nocturna, crepitantes, tos. Derecha (congestión sistémica): edemas en miembros inferiores, ingurgitación yugular, hepatomegalia, ascitis, aumento de peso.',
+    criteria: ['Izquierda con síntomas pulmonares', 'Derecha con congestión sistémica', 'No las invierte'],
+    explanation: 'Recordá hacia dónde “se acumula” la sangre que el ventrículo no logra bombear.', ref: R.brunner, diagram: 'corazon' });
+  add({ id: 'c4', unit: 'cv', concept: 'ic-cuidados', type: 'short',
+    prompt: 'Nombrá cuatro cuidados o temas de educación en insuficiencia cardíaca.',
+    expected: 'Peso diario (misma hora y balanza) y consultar ante aumentos rápidos según indicación; restricción de sodio; balance y restricción de líquidos si está indicada; posición semisentada; control de signos vitales y edemas; adherencia a la medicación (con diuréticos, vigilar potasio y diuresis); signos de alarma.',
+    criteria: ['Peso diario', 'Sodio o líquidos', 'Posición o control de signos', 'Medicación o signos de alarma'],
+    explanation: 'El aumento de peso suele anticipar la descompensación.', ref: R.brunner });
+  add({ id: 'c5', unit: 'cv', concept: 'hta-educ', type: 'mc',
+    prompt: '¿Qué recomendación de estilo de vida ayuda a controlar la hipertensión?',
+    options: ['Reducir la sal', 'Aumentar el consumo de embutidos', 'Suspender la medicación cuando la presión se normaliza', 'Evitar toda actividad física'], answer: 0,
+    explanation: 'Reducir sal, actividad física regular y adherencia al tratamiento.', ref: R.brunner });
+
+  // ---------- Inmunidad ----------
+  add({ id: 'i1', unit: 'inm', concept: 'innata-adaptativa', type: 'short',
+    prompt: 'Diferenciá inmunidad innata y adaptativa.',
+    expected: 'Innata: inespecífica, rápida, sin memoria (barreras, fagocitos, inflamación, complemento). Adaptativa: específica, más lenta la primera vez y con memoria (linfocitos B que producen anticuerpos y linfocitos T).',
+    criteria: ['Innata: inespecífica y sin memoria', 'Adaptativa: específica y con memoria', 'Nombra componentes de cada una'],
+    explanation: 'La memoria inmunológica es la base de las vacunas.', ref: R.fisio, diagram: 'inmune' });
+  add({ id: 'i2', unit: 'inm', concept: 'ar', type: 'short',
+    prompt: '¿Qué es la artritis reumatoidea y cómo es su compromiso articular típico?',
+    expected: 'Enfermedad autoinmune crónica que inflama la membrana sinovial. Poliartritis simétrica de pequeñas articulaciones (manos, muñecas, pies), rigidez matinal prolongada; puede causar deformidades.',
+    criteria: ['Autoinmune / inflamación sinovial', 'Simétrica de pequeñas articulaciones', 'Rigidez matinal prolongada'],
+    explanation: 'La rigidez matinal prolongada la diferencia de la artrosis.', ref: R.brunner });
+  add({ id: 'i2b', unit: 'inm', concept: 'ar', type: 'mc',
+    prompt: 'Rigidez matinal de más de una hora en manos, de forma simétrica, orienta a…',
+    options: ['Artritis reumatoidea', 'Artrosis', 'Fiebre reumática', 'Gota'], answer: 0,
+    explanation: 'En la artrosis la rigidez suele ser breve.', ref: R.brunner });
+  add({ id: 'i3', unit: 'inm', concept: 'lupus', type: 'short',
+    prompt: '¿Qué es el lupus eritematoso sistémico? Nombrá dos manifestaciones y un cuidado.',
+    expected: 'Enfermedad autoinmune multisistémica con autoanticuerpos. Manifestaciones: eritema malar “en alas de mariposa”, fotosensibilidad, dolores articulares, compromiso renal, fatiga, fiebre. Cuidados: protección solar, vigilar infecciones (si recibe inmunosupresores), adherencia, controles de función renal, manejo de la fatiga.',
+    criteria: ['Autoinmune multisistémica', 'Dos manifestaciones correctas', 'Un cuidado pertinente'],
+    explanation: 'Afecta muchos órganos; el riñón es clave en el seguimiento.', ref: R.brunner });
+  add({ id: 'i4', unit: 'inm', concept: 'fiebre-reumatica', type: 'short',
+    prompt: '¿Qué es la fiebre reumática y con qué infección se relaciona? ¿Cómo se previene?',
+    expected: 'Complicación inflamatoria posterior a una faringitis por estreptococo beta hemolítico del grupo A. Puede afectar el corazón (carditis, secuela valvular), las articulaciones (poliartritis migratoria), el sistema nervioso (corea) y la piel. Prevención: tratar adecuadamente la faringitis estreptocócica y profilaxis secundaria con penicilina según indicación.',
+    criteria: ['Posterior a faringitis estreptocócica', 'Compromiso cardíaco', 'Prevención con tratamiento de la faringitis o profilaxis'],
+    explanation: 'La secuela cardíaca es lo más importante por su gravedad.', ref: R.brunner });
+
+  const diagrams = {
+    liquidos: { title: 'Compartimientos líquidos', unit: 'mi', alt: 'Barra que representa el agua corporal total (alrededor del 60 % del peso): dos tercios intracelular y un tercio extracelular, dividido en intersticial y plasma.',
+      labels: ['Líquido intracelular (≈40 % del peso)', 'Líquido intersticial (≈15 %)', 'Plasma (≈5 %)', 'Líquido extracelular (≈20 %)'],
+      svg: `<svg viewBox="0 0 360 210" role="img"><text x="180" y="20" text-anchor="middle" class="t">Agua corporal total ≈ 60 % del peso</text>
+<rect x="20" y="40" width="213" height="90" class="f1"/><rect x="233" y="40" width="80" height="90" class="f2"/><rect x="313" y="40" width="27" height="90" class="f3"/>
+<path d="M233 145 h107" class="ln"/><path d="M233 140 v10 M340 140 v10" class="ln"/>
+<g class="lbl" data-n="1"><text x="126" y="90" text-anchor="middle">Intracelular ≈2/3</text></g>
+<g class="lbl" data-n="2"><text x="273" y="90" text-anchor="middle">Intersticial</text></g>
+<g class="lbl" data-n="3"><text x="326" y="180" text-anchor="middle">Plasma</text></g><path d="M326 132 v32" class="ln"/>
+<g class="lbl" data-n="4"><text x="286" y="200" text-anchor="middle">Extracelular ≈1/3</text></g>
+<g class="num"><circle cx="126" cy="85" r="13"/><text x="126" y="90" text-anchor="middle">1</text><circle cx="273" cy="85" r="13"/><text x="273" y="90" text-anchor="middle">2</text><circle cx="326" cy="175" r="13"/><text x="326" y="180" text-anchor="middle">3</text><circle cx="286" cy="195" r="13"/><text x="286" y="200" text-anchor="middle">4</text></g></svg>` },
+    glucemia: { title: 'Regulación de la glucemia', unit: 'dm', alt: 'Ciclo: cuando la glucemia sube, las células beta liberan insulina y la glucosa entra a los tejidos; cuando baja, las células alfa liberan glucagón y el hígado libera glucosa.',
+      labels: ['Células beta del páncreas → insulina', 'Glucosa entra a músculo y tejido adiposo; el hígado la guarda como glucógeno', 'Células alfa del páncreas → glucagón', 'El hígado libera glucosa (glucogenólisis y gluconeogénesis)'],
+      svg: `<svg viewBox="0 0 360 230" role="img"><rect x="130" y="95" width="100" height="40" rx="8" class="f2"/><text x="180" y="120" text-anchor="middle" class="t">Glucemia</text>
+<text x="70" y="30" text-anchor="middle" class="t">Sube ↑</text><text x="290" y="30" text-anchor="middle" class="t">Baja ↓</text>
+<rect x="15" y="45" width="110" height="40" rx="8" class="f1"/><rect x="15" y="150" width="110" height="60" rx="8" class="f1"/>
+<rect x="235" y="45" width="110" height="40" rx="8" class="f3"/><rect x="235" y="150" width="110" height="60" rx="8" class="f3"/>
+<path d="M130 105 L95 85 M70 85 v65 M95 150 L130 128 M230 105 L265 85 M290 85 v65 M265 150 L230 128" class="ln ar"/>
+<g class="lbl" data-n="1"><text x="70" y="70" text-anchor="middle">Insulina (β)</text></g>
+<g class="lbl" data-n="2"><text x="70" y="175" text-anchor="middle">Entra a tejidos</text><text x="70" y="195" text-anchor="middle">glucógeno</text></g>
+<g class="lbl" data-n="3"><text x="290" y="70" text-anchor="middle">Glucagón (α)</text></g>
+<g class="lbl" data-n="4"><text x="290" y="175" text-anchor="middle">Hígado libera</text><text x="290" y="195" text-anchor="middle">glucosa</text></g>
+<g class="num"><circle cx="70" cy="65" r="13"/><text x="70" y="70" text-anchor="middle">1</text><circle cx="70" cy="180" r="13"/><text x="70" y="185" text-anchor="middle">2</text><circle cx="290" cy="65" r="13"/><text x="290" y="70" text-anchor="middle">3</text><circle cx="290" cy="180" r="13"/><text x="290" y="185" text-anchor="middle">4</text></g></svg>` },
+    tiroides: { title: 'Eje tiroideo', unit: 'tir', alt: 'Hipotálamo libera TRH, la hipófisis libera TSH y la tiroides produce T3 y T4, que inhiben al hipotálamo y a la hipófisis.',
+      labels: ['Hipotálamo (TRH)', 'Hipófisis (TSH)', 'Tiroides (T3 y T4)', 'Retroalimentación negativa'],
+      svg: `<svg viewBox="0 0 360 230" role="img"><rect x="100" y="10" width="140" height="40" rx="8" class="f1"/><rect x="100" y="90" width="140" height="40" rx="8" class="f2"/><rect x="100" y="170" width="140" height="40" rx="8" class="f3"/>
+<path d="M170 50 v40 M170 130 v40" class="ln ar"/><path d="M240 190 C330 190 330 30 240 30 M240 190 C300 190 300 110 240 110" class="ln dash"/>
+<g class="lbl" data-n="1"><text x="170" y="35" text-anchor="middle">Hipotálamo · TRH</text></g>
+<g class="lbl" data-n="2"><text x="170" y="115" text-anchor="middle">Hipófisis · TSH</text></g>
+<g class="lbl" data-n="3"><text x="170" y="195" text-anchor="middle">Tiroides · T3/T4</text></g>
+<g class="lbl" data-n="4"><text x="318" y="114" text-anchor="middle">(−)</text></g>
+<g class="num"><circle cx="170" cy="30" r="13"/><text x="170" y="35" text-anchor="middle">1</text><circle cx="170" cy="110" r="13"/><text x="170" y="115" text-anchor="middle">2</text><circle cx="170" cy="190" r="13"/><text x="170" y="195" text-anchor="middle">3</text><circle cx="318" cy="110" r="13"/><text x="318" y="115" text-anchor="middle">4</text></g></svg>` },
+    corazon: { title: 'Corazón y circulación (esquema funcional)', unit: 'cv', alt: 'Esquema de los dos circuitos: el corazón derecho envía sangre a los pulmones y el izquierdo al resto del cuerpo.',
+      labels: ['Corazón derecho (aurícula y ventrículo derechos)', 'Circulación pulmonar (pulmones)', 'Corazón izquierdo (aurícula y ventrículo izquierdos)', 'Circulación sistémica (resto del cuerpo)'],
+      svg: `<svg viewBox="0 0 360 230" role="img"><rect x="120" y="10" width="120" height="40" rx="8" class="f3"/><rect x="40" y="95" width="110" height="45" rx="8" class="f1"/><rect x="210" y="95" width="110" height="45" rx="8" class="f2"/><rect x="120" y="180" width="120" height="40" rx="8" class="f3"/>
+<path d="M95 95 L140 50 M220 50 L265 95 M265 140 L220 180 M140 180 L95 140" class="ln ar"/>
+<g class="lbl" data-n="1"><text x="95" y="122" text-anchor="middle">Corazón der.</text></g>
+<g class="lbl" data-n="2"><text x="180" y="35" text-anchor="middle">Pulmones</text></g>
+<g class="lbl" data-n="3"><text x="265" y="122" text-anchor="middle">Corazón izq.</text></g>
+<g class="lbl" data-n="4"><text x="180" y="205" text-anchor="middle">Cuerpo</text></g>
+<g class="num"><circle cx="95" cy="117" r="13"/><text x="95" y="122" text-anchor="middle">1</text><circle cx="180" cy="30" r="13"/><text x="180" y="35" text-anchor="middle">2</text><circle cx="265" cy="117" r="13"/><text x="265" y="122" text-anchor="middle">3</text><circle cx="180" cy="200" r="13"/><text x="180" y="205" text-anchor="middle">4</text></g></svg>` },
+    alveolos: { title: 'Bronquios y alvéolos (esquema)', unit: 'resp1', alt: 'Tráquea que se divide en bronquios, bronquiolos y termina en alvéolos rodeados por capilares donde entra oxígeno y sale dióxido de carbono.',
+      labels: ['Tráquea', 'Bronquio', 'Bronquiolo', 'Alvéolo con capilar: entra O2, sale CO2'],
+      svg: `<svg viewBox="0 0 360 230" role="img"><path d="M180 10 v60 M180 70 L110 120 M180 70 L250 120 M110 120 L80 170 M110 120 L140 170 M250 120 L280 170" class="ln thick"/>
+<circle cx="80" cy="185" r="16" class="f2"/><circle cx="140" cy="185" r="16" class="f2"/><circle cx="280" cy="185" r="16" class="f2"/>
+<g class="lbl" data-n="1"><text x="215" y="40">Tráquea</text></g>
+<g class="lbl" data-n="2"><text x="268" y="98">Bronquio</text></g>
+<g class="lbl" data-n="3"><text x="10" y="140">Bronquiolo</text></g>
+<g class="lbl" data-n="4"><text x="180" y="222" text-anchor="middle">Alvéolo · O2 entra, CO2 sale</text></g>
+<g class="num"><circle cx="230" cy="35" r="13"/><text x="230" y="40" text-anchor="middle">1</text><circle cx="290" cy="93" r="13"/><text x="290" y="98" text-anchor="middle">2</text><circle cx="45" cy="135" r="13"/><text x="45" y="140" text-anchor="middle">3</text><circle cx="180" cy="217" r="13"/><text x="180" y="222" text-anchor="middle">4</text></g></svg>` },
+    higado: { title: 'Funciones del hígado (esquema conceptual)', unit: 'hep', alt: 'El hígado en el centro, conectado con sus funciones: bilis, síntesis de proteínas, glucosa y metabolismo de fármacos y amoníaco.',
+      labels: ['Produce bilis', 'Sintetiza albúmina y factores de coagulación', 'Guarda glucosa como glucógeno y la libera', 'Metaboliza fármacos, amoníaco (urea) y bilirrubina'],
+      svg: `<svg viewBox="0 0 360 230" role="img"><ellipse cx="180" cy="115" rx="70" ry="38" class="f3"/><text x="180" y="120" text-anchor="middle" class="t">Hígado</text>
+<path d="M130 90 L80 45 M230 90 L280 45 M130 140 L80 185 M230 140 L280 185" class="ln"/>
+<g class="lbl" data-n="1"><text x="70" y="35" text-anchor="middle">Bilis</text></g>
+<g class="lbl" data-n="2"><text x="290" y="35" text-anchor="middle">Proteínas</text></g>
+<g class="lbl" data-n="3"><text x="70" y="205" text-anchor="middle">Glucógeno</text></g>
+<g class="lbl" data-n="4"><text x="290" y="205" text-anchor="middle">Detoxificación</text></g>
+<g class="num"><circle cx="70" cy="30" r="13"/><text x="70" y="35" text-anchor="middle">1</text><circle cx="290" cy="30" r="13"/><text x="290" y="35" text-anchor="middle">2</text><circle cx="70" cy="200" r="13"/><text x="70" y="205" text-anchor="middle">3</text><circle cx="290" cy="200" r="13"/><text x="290" y="205" text-anchor="middle">4</text></g></svg>` },
+    inmune: { title: 'Sistema inmunitario (esquema)', unit: 'inm', alt: 'Dos columnas: inmunidad innata con barreras y fagocitos, e inmunidad adaptativa con linfocitos B y T y memoria.',
+      labels: ['Inmunidad innata: barreras, fagocitos, inflamación', 'Inmunidad adaptativa', 'Linfocitos B → anticuerpos', 'Linfocitos T · memoria'],
+      svg: `<svg viewBox="0 0 360 230" role="img"><rect x="15" y="20" width="150" height="190" rx="10" class="f1"/><rect x="195" y="20" width="150" height="190" rx="10" class="f2"/>
+<text x="90" y="200" text-anchor="middle" class="s">rápida · inespecífica</text><text x="270" y="200" text-anchor="middle" class="s">específica · memoria</text>
+<g class="lbl" data-n="1"><text x="90" y="60" text-anchor="middle">Innata</text><text x="90" y="110" text-anchor="middle" class="s">barreras</text><text x="90" y="130" text-anchor="middle" class="s">fagocitos</text><text x="90" y="150" text-anchor="middle" class="s">inflamación</text></g>
+<g class="lbl" data-n="2"><text x="270" y="60" text-anchor="middle">Adaptativa</text></g>
+<g class="lbl" data-n="3"><text x="270" y="115" text-anchor="middle">Linf. B → anticuerpos</text></g>
+<g class="lbl" data-n="4"><text x="270" y="150" text-anchor="middle">Linf. T</text></g>
+<g class="num"><circle cx="90" cy="55" r="13"/><text x="90" y="60" text-anchor="middle">1</text><circle cx="270" cy="55" r="13"/><text x="270" y="60" text-anchor="middle">2</text><circle cx="270" cy="110" r="13"/><text x="270" y="115" text-anchor="middle">3</text><circle cx="270" cy="145" r="13"/><text x="270" y="150" text-anchor="middle">4</text></g></svg>` },
+    pae: { title: 'Etapas del PAE', unit: 'pae', alt: 'Ciclo de cinco etapas: valoración, diagnóstico, planificación, ejecución y evaluación, que vuelve a la valoración.',
+      labels: ['Valoración', 'Diagnóstico', 'Planificación', 'Ejecución', 'Evaluación'],
+      svg: `<svg viewBox="0 0 360 240" role="img"><circle cx="180" cy="120" r="85" class="ln dash" fill="none"/>
+<circle cx="180" cy="35" r="30" class="f1"/><circle cx="261" cy="94" r="30" class="f2"/><circle cx="230" cy="189" r="30" class="f3"/><circle cx="130" cy="189" r="30" class="f1"/><circle cx="99" cy="94" r="30" class="f2"/>
+<g class="lbl" data-n="1"><text x="180" y="40" text-anchor="middle" class="s">Valoración</text></g>
+<g class="lbl" data-n="2"><text x="261" y="99" text-anchor="middle" class="s">Diagnóstico</text></g>
+<g class="lbl" data-n="3"><text x="230" y="194" text-anchor="middle" class="s">Planificación</text></g>
+<g class="lbl" data-n="4"><text x="130" y="194" text-anchor="middle" class="s">Ejecución</text></g>
+<g class="lbl" data-n="5"><text x="99" y="99" text-anchor="middle" class="s">Evaluación</text></g>
+<g class="num"><circle cx="180" cy="35" r="13"/><text x="180" y="40" text-anchor="middle">1</text><circle cx="261" cy="94" r="13"/><text x="261" y="99" text-anchor="middle">2</text><circle cx="230" cy="189" r="13"/><text x="230" y="194" text-anchor="middle">3</text><circle cx="130" cy="189" r="13"/><text x="130" y="194" text-anchor="middle">4</text><circle cx="99" cy="94" r="13"/><text x="99" y="99" text-anchor="middle">5</text></g></svg>` }
+  };
+
+  const science = [
+    { claim: 'Recuperación activa y práctica distribuida', status: 'Verificada (título y resumen)',
+      cite: 'Trumble E, Lodge J, Mandrusiak A, Forbes R. Systematic review of distributed practice and retrieval practice in health professions education. Adv Health Sci Educ Theory Pract. 2023.',
+      url: 'https://pubmed.ncbi.nlm.nih.gov/37615780/',
+      says: 'Revisión sistemática: la mayoría de los estudios incluidos encontró beneficios de espaciar el estudio y de recuperar de memoria sobre las calificaciones, con diseños heterogéneos.',
+      limits: 'Estudios en otras carreras e instituciones; no evalúa esta app ni estos intervalos.' },
+    { claim: 'Recuperación, distribución y alternancia en aulas reales', status: 'Identificación probable, pendiente de confirmar',
+      cite: 'Metaanálisis en Educational Psychology Review (DOI provisto: 10.1007/s10648-026-10225-5). No se pudo abrir el DOI desde este entorno.',
+      url: 'https://doi.org/10.1007/s10648-026-10225-5',
+      says: 'Según la difusión de sus autores, los efectos en aulas reales existen pero son menores que en laboratorio y dependen de que la práctica active los procesos cognitivos correspondientes.',
+      limits: 'Población escolar; efectos promedio, no individuales.' },
+    { claim: 'Pausas: autorreguladas, Pomodoro y Flowtime', status: 'Identificación probable (PMID no confirmado)',
+      cite: 'Smits EJC, Wenzel N, de Bruin A. Investigating the Effectiveness of Self-Regulated, Pomodoro, and Flowtime Break-Taking Techniques Among Students. Behav Sci. 2025.',
+      url: 'https://pubmed.ncbi.nlm.nih.gov/40723645/',
+      says: 'Las técnicas difirieron en fatiga y motivación a lo largo de la sesión, pero no en la cantidad de tareas completadas.',
+      limits: 'Muestra pequeña, una sesión, medidas autoinformadas. No mide aprendizaje a largo plazo.' },
+    { claim: 'Pausas y aprendizaje', status: 'No verificada',
+      cite: 'PMID 42510279 (provisto por vos). No se pudo identificar el artículo desde este entorno.',
+      url: 'https://pubmed.ncbi.nlm.nih.gov/42510279/',
+      says: 'Pendiente de leer.', limits: 'Pendiente.' }
+  ];
+
+  const designDecisions = [
+    'Intervalos de repaso 1 · 3 · 7 días: regla inicial de diseño, ajustada al desempeño y al tiempo hasta el examen. No es una fórmula óptima para todas las personas.',
+    'Umbral de “consolidado provisionalmente” (80 % en dos comprobaciones de días distintos, con una respuesta abierta o caso): regla operativa editable, no garantía de competencia ni de aprobación.',
+    'Temporizador 25/5: herramienta para organizar el esfuerzo. Aprender depende de comprender, recuperar, corregir y repasar.',
+    'Las preguntas incluidas son complementarias y deben validarse con el material de la cátedra.'
+  ];
+
+  P.CONTENT = { blocks, units, diseaseSections, plan, videos, pendingResources, questions: q, diagrams, science, designDecisions, refs: R };
+})(window.PAP = window.PAP || {});
+
+</script>
+<script>
+/* Lógica pura: fechas, estados, repasos, plan y agenda de recordatorios. Sin DOM. */
+(function (P) {
+  'use strict';
+  const C = () => P.CONTENT;
+  const DAY = 86400000;
+
+  // ---------- Fechas (cadenas AAAA-MM-DD en hora local del dispositivo) ----------
+  const pad = n => String(n).padStart(2, '0');
+  const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d, 12); };
+  const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return ymd(d); };
+  const diffDays = (a, b) => Math.round((parse(b) - parse(a)) / DAY); // b − a
+  let fakeToday = null, fakeNowOffset = 0;
+  function setToday(s) { fakeToday = s; if (s) { const real = new Date(); const t = parse(s); t.setHours(real.getHours(), real.getMinutes(), real.getSeconds()); fakeNowOffset = t - real; } else fakeNowOffset = 0; }
+  const now = () => new Date(Date.now() + fakeNowOffset);
+  const today = () => fakeToday || ymd(new Date());
+  const WD = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  const WDS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+  // Formato fijo d/m (no depende del motor del dispositivo)
+  const fmtDate = (s, opts) => { const d = parse(s); const dm = d.getDate() + '/' + (d.getMonth() + 1); opts = opts || { weekday: 'short' }; return opts.weekday === 'long' ? WD[d.getDay()] + ' ' + dm : opts.weekday ? WDS[d.getDay()] + ' ' + dm : dm; };
+  const fmtDay = s => { const d = diffDays(today(), s); if (d === 0) return 'hoy'; if (d === 1) return 'mañana'; if (d === -1) return 'ayer'; return fmtDate(s); };
+  const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+
+  function defaultState() {
+    return {
+      version: 1,
+      createdAt: new Date().toISOString(),
+      profile: { name: '', prior: '', modality: 'desconocido', onboarded: false },
+      dates: { start: '2026-11-28', exam: '2026-12-10' },
+      availability: { defaultHours: 3, byDate: {} },
+      plan: JSON.parse(JSON.stringify(C().plan)),
+      planNotes: [],
+      attempts: [],   // {id, qid, unit, ts, date, kind, score, open, hint, critical, counted, checkId}
+      checks: [],     // {id, unit, date, kind, pct, n, hasOpen, critical:[concept]}
+      reviews: {},    // unit -> {step, last, next}
+      retry: [],      // {concept, qid, unit, notBefore, resolved}
+      selfAssess: [], // {date, unit, capable, hardest}
+      checkins: [],   // {ts, date, energy, focus, worry}
+      sessions: [],   // {id, unit, kind, start, end, minutes, mini}
+      active: null,   // sesión en curso
+      started: {},    // unit -> fecha de primera sesión
+      sources: [],    // material subido
+      fichas: {},     // unit -> enfermedad -> sección -> {text, status}
+      qFlags: {},     // qid -> 'validada' | 'no-coincide'
+      userQuestions: [],
+      videos: {},     // id -> {status, checkedAt, title, author, note}
+      settings: {
+        focusMin: 25, breakMin: 5, intervals: [1, 3, 7], threshold: 80, askFeelings: true,
+        notif: { enabled: false, times: ['09:30', '19:00'], days: [0, 1, 2, 3, 4, 5, 6], quietFrom: '22:30', quietTo: '08:00', max: 2 },
+        ai: false
+      }
+    };
+  }
+
+  function migrate(s) {
+    const d = defaultState();
+    for (const k of Object.keys(d)) if (s[k] === undefined) s[k] = d[k];
+    s.settings = Object.assign(d.settings, s.settings || {});
+    s.settings.notif = Object.assign(d.settings.notif, (s.settings && s.settings.notif) || {});
+    return s;
+  }
+
+  // ---------- Preguntas ----------
+  const allQuestions = s => C().questions.concat(s.userQuestions || []).filter(q => (s.qFlags || {})[q.id] !== 'no-coincide');
+  const qById = (s, id) => C().questions.concat(s.userQuestions || []).find(q => q.id === id);
+  const unitById = id => C().units.find(u => u.id === id);
+  const isOpen = q => q.type === 'short' || q.type === 'case';
+
+  // ---------- Estado de un tema ----------
+  function unresolvedCritical(s, unit) {
+    const out = new Set();
+    const byConcept = {};
+    s.attempts.filter(a => a.unit === unit && a.counted !== false).forEach(a => {
+      const q = qById(s, a.qid); if (!q || !q.critical) return;
+      byConcept[q.concept] = a; // el último intento manda
+    });
+    for (const c in byConcept) { const a = byConcept[c]; if (a.critical || a.score < 0.7) out.add(c); }
+    return out;
+  }
+
+  function unitChecks(s, unit) { return s.checks.filter(c => c.unit === unit).sort((a, b) => a.ts - b.ts); }
+
+  function unitStatus(s, unit) {
+    const u = unitById(unit);
+    const checks = unitChecks(s, unit);
+    const thr = s.settings.threshold / 100;
+    if (!checks.length) {
+      if (s.started[unit]) return { code: 'aprendizaje', label: 'En aprendizaje', icon: '◐' };
+      return { code: 'pendiente', label: u && u.missing ? 'Pendiente (falta material)' : 'Pendiente', icon: '○' };
+    }
+    const last = checks[checks.length - 1];
+    const crit = unresolvedCritical(s, unit);
+    if (last.pct < 0.6 || crit.size) return { code: 'refuerzo', label: 'Necesita refuerzo', icon: '△', crit: [...crit] };
+    if (last.pct >= thr) {
+      const earlier = checks.slice(0, -1).filter(c => c.pct >= thr && c.date !== last.date);
+      const goods = [last].concat(earlier);
+      const openOk = goods.some(c => c.hasOpen);
+      if (earlier.length && openOk) return { code: 'consolidado', label: 'Consolidado provisionalmente', icon: '●' };
+    }
+    return { code: 'aprendizaje', label: 'En aprendizaje', icon: '◐' };
+  }
+
+  function performance(s, unit) {
+    const checks = unitChecks(s, unit);
+    if (!checks.length) return null;
+    const last2 = checks.slice(-2);
+    return { pct: Math.round(100 * last2.reduce((a, c) => a + c.pct, 0) / last2.length), n: last2.reduce((a, c) => a + c.n, 0), last: checks[checks.length - 1] };
+  }
+
+  function confidence(s, unit) {
+    const l = s.selfAssess.filter(x => x.unit === unit);
+    return l.length ? l[l.length - 1] : null;
+  }
+
+  // ---------- Repasos ----------
+  function scheduleNext(s, unit, pct, date) {
+    date = date || today();
+    const iv = s.settings.intervals;
+    const thr = s.settings.threshold / 100;
+    const r = s.reviews[unit] || { step: -1 };
+    let step;
+    if (r.step < 0) step = 0;
+    else if (pct >= thr) step = Math.min(r.step + 1, iv.length - 1);
+    else if (pct >= 0.6) step = Math.max(0, Math.min(r.step, iv.length - 1));
+    else step = 0;
+    let days = pct < 0.6 ? iv[0] : iv[step];
+    const exam = s.dates.exam;
+    const left = diffDays(date, exam);
+    if (left >= 2) days = Math.min(days, Math.max(1, Math.floor(left / 2)));
+    let next = addDays(date, days);
+    if (diffDays(next, exam) < 1) next = left >= 2 ? addDays(exam, -1) : null;
+    s.reviews[unit] = { step, last: date, next, adjusted: days !== (pct < 0.6 ? iv[0] : iv[step]) };
+    return s.reviews[unit];
+  }
+
+  function dueReviews(s, date) {
+    date = date || today();
+    return Object.keys(s.reviews).filter(u => s.reviews[u].next && s.reviews[u].next <= date)
+      .sort((a, b) => s.reviews[a].next.localeCompare(s.reviews[b].next));
+  }
+
+  // Registra una comprobación a partir de los intentos de una sesión
+  function recordCheck(s, unit, kind, attempts, date) {
+    date = date || today();
+    const counted = attempts.filter(a => a.counted !== false && a.unit === unit);
+    if (!counted.length) return null;
+    const pct = counted.reduce((x, a) => x + a.score, 0) / counted.length;
+    const check = { id: uid(), unit, date, ts: Date.now(), kind, pct, n: counted.length,
+      hasOpen: counted.some(a => a.open && a.score >= 0.7),
+      critical: counted.filter(a => a.critical).map(a => (qById(s, a.qid) || {}).concept) };
+    counted.forEach(a => a.checkId = check.id);
+    s.checks.push(check);
+    const rev = scheduleNext(s, unit, pct, date);
+    return { check, rev };
+  }
+
+  // Cola de reformulación: un error vuelve otro día, con otra pregunta del mismo concepto si existe
+  function registerAttemptForRetry(s, q, attempt) {
+    const open = s.retry.filter(r => !r.resolved && r.concept === q.concept);
+    if (attempt.score >= 0.7 && !attempt.critical) {
+      open.forEach(r => { if (attempt.date >= r.notBefore) { r.resolved = true; r.resolvedAt = attempt.date; r.resolvedWith = q.id; } });
+    } else if (!open.length) {
+      s.retry.push({ concept: q.concept, qid: q.id, unit: q.unit, notBefore: addDays(attempt.date, 1), resolved: false, ts: Date.now() });
+    }
+  }
+
+  function pickQuestions(s, unit, n, opts) {
+    opts = opts || {};
+    const pool = allQuestions(s).filter(q => q.unit === unit);
+    if (!pool.length) return [];
+    const exclude = new Set(opts.exclude || []);
+    const date = today();
+    const answered = {}; s.attempts.forEach(a => { answered[a.qid] = (answered[a.qid] || 0) + 1; });
+    const chosen = [];
+    const take = q => { if (q && !exclude.has(q.id) && !chosen.find(c => c.id === q.id || c.concept === q.concept)) { chosen.push(q); return true; } return false; };
+    // 1) reformulaciones pendientes (no el mismo día del error)
+    s.retry.filter(r => !r.resolved && r.unit === unit && r.notBefore <= date).forEach(r => {
+      const variants = pool.filter(q => q.concept === r.concept && q.id !== r.qid);
+      const v = variants.sort((a, b) => (answered[a.id] || 0) - (answered[b.id] || 0))[0];
+      take(v || pool.find(q => q.id === r.qid));
+    });
+    // 2) asegurar una abierta o caso
+    if (opts.needOpen && !chosen.some(isOpen)) {
+      const opens = pool.filter(isOpen).sort((a, b) => (answered[a.id] || 0) - (answered[b.id] || 0) || (b.type === 'case') - (a.type === 'case'));
+      for (const q of opens) if (take(q)) break;
+    }
+    // 3) menos respondidas primero
+    pool.slice().sort((a, b) => (answered[a.id] || 0) - (answered[b.id] || 0)).forEach(q => { if (chosen.length < n) take(q); });
+    return chosen.slice(0, n);
+  }
+
+  // Pregunta de recuerdo de un tema anterior
+  function recallQuestion(s, unit) {
+    const studied = Object.keys(s.started).filter(u => u !== unit);
+    if (!studied.length) return null;
+    const due = dueReviews(s).filter(u => u !== unit);
+    const target = due[0] || studied.sort((a, b) => ((s.reviews[a] || {}).last || '').localeCompare((s.reviews[b] || {}).last || ''))[0];
+    const qs = pickQuestions(s, target, 1);
+    return qs[0] || null;
+  }
+
+  // ---------- Plan ----------
+  function planDay(s, date) { return s.plan.find(p => p.date === date) || null; }
+  function hoursFor(s, date) { const v = s.availability.byDate[date]; return v === undefined ? s.availability.defaultHours : v; }
+  function unitDone(s, unit) { return !!s.started[unit]; }
+
+  function missedUnits(s, date) {
+    date = date || today();
+    const out = [];
+    s.plan.filter(p => p.date < date).forEach(p => p.units.forEach(u => { if (!unitDone(s, u) && !out.includes(u)) out.push(u); }));
+    return out;
+  }
+
+  function minutesPlanned(s, date) {
+    const p = planDay(s, date); if (!p) return 0;
+    let m = p.units.filter(u => !unitDone(s, u)).reduce((a, u) => a + (unitById(u).est || 90) * (p.mini && p.mini.includes(u) ? 0.25 : 1), 0);
+    if (p.kind === 'simulacro' || p.kind === 'simulacro2') m += 90;
+    return m + 30; // repasos diarios reservados
+  }
+
+  function capacityReport(s) {
+    const t = today();
+    const days = s.plan.filter(p => p.date >= t && p.date <= s.dates.exam);
+    const need = days.reduce((a, p) => a + minutesPlanned(s, p.date), 0) + missedUnits(s).reduce((a, u) => a + unitById(u).est, 0);
+    const have = days.reduce((a, p) => a + hoursFor(s, p.date) * 60, 0);
+    const over = days.filter(p => minutesPlanned(s, p.date) > hoursFor(s, p.date) * 60).map(p => p.date);
+    return { need, have, ok: need <= have, over };
+  }
+
+  // Reconstruye el plan desde hoy para los temas no iniciados, reservando los dos días previos al examen
+  function recalcPlan(s, fromDate) {
+    const start = fromDate || (today() > s.dates.start ? today() : s.dates.start);
+    const exam = s.dates.exam;
+    const pending = C().units.map(u => u.id).filter(u => !unitDone(s, u));
+    const old = s.plan;
+    const plan = [];
+    const nDays = diffDays(start, exam);
+    if (nDays < 0) { s.plan = []; return { ok: false, msg: 'La fecha de examen ya pasó.' }; }
+    const studyEnd = nDays >= 4 ? addDays(exam, -3) : addDays(exam, -1);
+    const studyDays = [];
+    for (let d = start; d <= studyEnd; d = addDays(d, 1)) studyDays.push(d);
+    if (!studyDays.length) studyDays.push(start);
+    // reparto greedy por capacidad diaria
+    const load = {}; studyDays.forEach(d => load[d] = 30);
+    const assign = {}; studyDays.forEach(d => assign[d] = []);
+    const order = pending.filter(u => u !== 'falt').concat(pending.includes('falt') ? ['falt'] : []);
+    let i = 0;
+    order.forEach(u => {
+      const est = unitById(u).est;
+      // primer día desde i con lugar; si no hay, el de menor carga relativa
+      let placed = false;
+      for (let k = i; k < studyDays.length; k++) {
+        const d = studyDays[k];
+        if (load[d] + est <= hoursFor(s, d) * 60 || assign[d].length === 0) { assign[d].push(u); load[d] += est; i = k; placed = true; break; }
+      }
+      if (!placed) { const d = studyDays.slice().sort((a, b) => load[a] / (hoursFor(s, a) || 1) - load[b] / (hoursFor(s, b) || 1))[0]; assign[d].push(u); load[d] += est; }
+    });
+    studyDays.forEach(d => plan.push({ date: d, units: assign[d], kind: 'estudio' }));
+    if (nDays >= 4) { plan.push({ date: addDays(exam, -2), units: [], kind: 'simulacro' }); plan.push({ date: addDays(exam, -1), units: [], kind: 'simulacro2' }); }
+    plan.push({ date: exam, units: [], kind: 'repaso' });
+    // conservar días pasados del plan anterior como historial
+    s.plan = old.filter(p => p.date < start).concat(plan);
+    const cap = capacityReport(s);
+    return { ok: cap.ok, cap };
+  }
+
+  function movePending(s, unit, how) {
+    const t = today();
+    s.plan.forEach(p => { if (p.date < t) p.units = p.units.filter(u => u !== unit); });
+    let target;
+    if (how === 'hoy' || how === 'minima') target = t;
+    else if (how === 'recuperacion') target = (s.plan.find(p => p.kind === 'recuperacion' && p.date >= t) || {}).date || t;
+    else { // repartir: el día de estudio con menos carga antes de los simulacros
+      const cands = s.plan.filter(p => p.date >= t && p.kind === 'estudio' || p.kind === 'recuperacion' && p.date >= t);
+      target = (cands.sort((a, b) => minutesPlanned(s, a.date) / hoursFor(s, a.date) - minutesPlanned(s, b.date) / hoursFor(s, b.date))[0] || { date: t }).date;
+    }
+    let day = planDay(s, target);
+    if (!day) { day = { date: target, units: [], kind: 'estudio' }; s.plan.push(day); s.plan.sort((a, b) => a.date.localeCompare(b.date)); }
+    if (!day.units.includes(unit)) day.units.push(unit);
+    if (how === 'minima') { day.mini = day.mini || []; day.mini.push(unit); }
+    s.planNotes.push({ date: t, unit, how, to: target });
+    return target;
+  }
+
+  // ---------- Próxima tarea ----------
+  function nextTask(s) {
+    const t = today();
+    if (s.active) return { type: 'resume', unit: s.active.unit, label: 'Retomar la sesión de ' + unitById(s.active.unit).short };
+    const day = planDay(s, t);
+    const due = dueReviews(s);
+    if (day && (day.kind === 'simulacro' || day.kind === 'simulacro2') ) return { type: 'simulacro', label: day.kind === 'simulacro' ? 'Simulacro y corrección' : 'Segundo simulacro y repaso dirigido' };
+    if (due.length) return { type: 'review', unit: due[0], label: 'Repaso: ' + unitById(due[0]).short, small: true };
+    const todo = day ? day.units.filter(u => !unitDone(s, u)) : [];
+    if (todo.length) return { type: 'study', unit: todo[0], label: unitById(todo[0]).title, mini: day.mini && day.mini.includes(todo[0]) };
+    const missed = missedUnits(s);
+    if (missed.length) return { type: 'missed', unit: missed[0], label: 'Retomar: ' + unitById(missed[0]).short };
+    if (day && day.kind === 'repaso') return { type: 'light', label: 'Repaso breve opcional' };
+    const upcoming = C().units.find(u => !unitDone(s, u.id));
+    if (upcoming) return { type: 'study', unit: upcoming.id, label: upcoming.title, ahead: true };
+    return { type: 'free', label: 'Práctica libre de lo que más te cuesta' };
+  }
+
+  // ---------- Confianza vs desempeño ----------
+  function calibration(s, unit) {
+    const conf = confidence(s, unit), perf = performance(s, unit);
+    if (!conf || !perf) return null;
+    if (conf.capable >= 4 && perf.pct < 60) return { kind: 'check', text: 'Te sentís con seguridad en este tema y algunas respuestas no salieron. Probemos una comprobación corta para ver qué conviene ajustar.' };
+    if (conf.capable <= 2 && perf.pct >= 80) {
+      return { kind: 'evidence', text: `Te sentís poco capaz, pero en las últimas comprobaciones respondiste bien el ${perf.pct} % (${perf.n} preguntas). Eso es evidencia concreta de avance.` };
+    }
+    return null;
+  }
+
+  // Mensajes de progreso basados en datos concretos
+  function evidenceMessages(s) {
+    const out = [];
+    const byConcept = {};
+    s.attempts.filter(a => a.counted !== false).forEach(a => { const q = qById(s, a.qid); if (!q) return; (byConcept[q.concept] = byConcept[q.concept] || []).push(a); });
+    for (const c in byConcept) {
+      const l = byConcept[c]; if (l.length < 2) continue;
+      const prev = l[l.length - 2], last = l[l.length - 1];
+      if (prev.date < last.date && last.score >= 0.8 && !last.hint && (prev.hint || prev.score < 0.7)) {
+        const q = qById(s, last.qid);
+        out.push(`${prev.hint ? 'Antes necesitabas una pista' : 'Antes no salía'}; ${fmtDay(last.date)} respondiste “${(unitById(q.unit) || {}).short}: ${c.replace(/-/g, ' ')}” sin ayuda.`);
+      }
+    }
+    return out.slice(-3);
+  }
+
+  // ---------- Agenda de recordatorios (pura) ----------
+  function inQuiet(hm, from, to) {
+    if (!from || !to || from === to) return false;
+    return from < to ? (hm >= from && hm < to) : (hm >= from || hm < to);
+  }
+
+  function notificationPlan(s, horizonDays) {
+    const n = s.settings.notif;
+    const out = [];
+    if (!n.enabled) return out;
+    const nowD = now();
+    const start = today();
+    const end = s.dates.exam;
+    const times = (n.times || []).slice().sort().slice(0, Math.max(0, n.max));
+    for (let d = start, k = 0; d <= end && k < (horizonDays || 30); d = addDays(d, 1), k++) {
+      const dow = parse(d).getDay();
+      if (!n.days.includes(dow)) continue;
+      const day = planDay(s, d);
+      const dueThatDay = Object.keys(s.reviews).filter(u => s.reviews[u].next && s.reviews[u].next <= d).map(u => unitById(u).short);
+      times.forEach((hm, idx) => {
+        if (inQuiet(hm, n.quietFrom, n.quietTo)) return;
+        const [h, m] = hm.split(':').map(Number);
+        const at = parse(d); at.setHours(h, m, 0, 0);
+        if (at <= nowD) return;
+        let title, body, extra;
+        const studyU = day ? day.units.filter(u => !unitDone(s, u) || d > start) : [];
+        if (idx === 0 && day && (day.kind === 'simulacro' || day.kind === 'simulacro2')) {
+          title = 'Hoy toca simulacro'; body = 'Una prueba tranquila para ver qué afianzar. Empezá cuando puedas.'; extra = { route: 'simulacro' };
+        } else if (idx === 0 && studyU.length) {
+          const u = unitById(studyU[0]);
+          title = 'Hoy: ' + u.short; body = 'Alcanza con empezar por una tarea pequeña.'; extra = { route: 'session', unit: u.id };
+        } else if (dueThatDay.length) {
+          title = 'Repaso pendiente'; body = dueThatDay.slice(0, 3).join(', ') + (dueThatDay.length > 3 ? '…' : '') + ' · unos minutos alcanzan.'; extra = { route: 'review', unit: Object.keys(s.reviews).find(u => s.reviews[u].next && s.reviews[u].next <= d) };
+        } else if (idx === 0) {
+          title = 'Paso a Paso'; body = 'Retomemos con una tarea pequeña y posible.'; extra = { route: 'today' };
+        } else return;
+        out.push({ at: at.toISOString(), date: d, time: hm, title, body, extra });
+      });
+    }
+    return out;
+  }
+
+  P.L = { ymd, parse, addDays, diffDays, today, setToday, now, fmtDate, fmtDay, uid, defaultState, migrate,
+    allQuestions, qById, unitById, isOpen, unitStatus, unitChecks, performance, confidence, calibration,
+    scheduleNext, dueReviews, recordCheck, registerAttemptForRetry, pickQuestions, recallQuestion,
+    planDay, hoursFor, unitDone, missedUnits, minutesPlanned, capacityReport, recalcPlan, movePending, nextTask,
+    evidenceMessages, notificationPlan, inQuiet, unresolvedCritical };
+})(window.PAP = window.PAP || {});
+
+</script>
+<script>
+/* Persistencia local: IndexedDB (estado + archivos). Respaldo en localStorage. */
+(function (P) {
+  'use strict';
+  const DB = 'pasoapaso', VER = 1, KEY = 'state';
+  let db = null, state = null, timer = null, listeners = [];
+
+  function open() {
+    return new Promise((res) => {
+      if (!('indexedDB' in window)) return res(null);
+      let req;
+      try { req = indexedDB.open(DB, VER); } catch (e) { return res(null); }
+      req.onupgradeneeded = () => { const d = req.result; if (!d.objectStoreNames.contains('kv')) d.createObjectStore('kv'); if (!d.objectStoreNames.contains('files')) d.createObjectStore('files'); };
+      req.onsuccess = () => res(req.result);
+      req.onerror = () => res(null);
+    });
+  }
+  function tx(store, mode, fn) {
+    return new Promise((res, rej) => {
+      const t = db.transaction(store, mode); const st = t.objectStore(store);
+      const r = fn(st); t.oncomplete = () => res(r && r.result); t.onerror = () => rej(t.error);
+    });
+  }
+  async function getKV(k) { if (!db) { try { return JSON.parse(localStorage.getItem('pap_' + k)); } catch (e) { return null; } } return new Promise((res) => { const t = db.transaction('kv'); const r = t.objectStore('kv').get(k); r.onsuccess = () => res(r.result); r.onerror = () => res(null); }); }
+  async function setKV(k, v) { if (!db) { try { localStorage.setItem('pap_' + k, JSON.stringify(v)); } catch (e) {} return; } return tx('kv', 'readwrite', st => st.put(v, k)); }
+
+  async function init() {
+    db = await open();
+    let s = await getKV(KEY);
+    if (typeof s === 'string') { try { s = JSON.parse(s); } catch (e) { s = null; } }
+    // Espejo sincrónico: cubre cierres inmediatos de la app antes de que IndexedDB confirme
+    try { const m = JSON.parse(localStorage.getItem('pap_mirror') || 'null'); if (m && (!s || (m.savedAt || 0) > (s.savedAt || 0))) s = m; } catch (e) {}
+    state = s ? P.L.migrate(s) : P.L.defaultState();
+    if (navigator.storage && navigator.storage.persist) { try { await navigator.storage.persist(); } catch (e) {} }
+    window.addEventListener('pagehide', flush);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
+    return state;
+  }
+  function get() { return state; }
+  function save() { clearTimeout(timer); if (state) { state.savedAt = Date.now(); mirror(); } timer = setTimeout(flush, 250); listeners.forEach(f => f()); }
+  function mirror() { try { localStorage.setItem('pap_mirror', JSON.stringify(state)); } catch (e) {} }
+  function flush() { clearTimeout(timer); if (state) { mirror(); return setKV(KEY, JSON.parse(JSON.stringify(state))); } }
+  function onChange(f) { listeners.push(f); }
+
+  async function putFile(key, blob) { if (!db) throw new Error('Sin almacenamiento de archivos'); return tx('files', 'readwrite', st => st.put(blob, key)); }
+  async function getFile(key) { if (!db) return null; return new Promise((res) => { const r = db.transaction('files').objectStore('files').get(key); r.onsuccess = () => res(r.result || null); r.onerror = () => res(null); }); }
+  async function delFile(key) { if (!db) return; return tx('files', 'readwrite', st => st.delete(key)); }
+  async function allFileKeys() { if (!db) return []; return new Promise((res) => { const r = db.transaction('files').objectStore('files').getAllKeys(); r.onsuccess = () => res(r.result || []); r.onerror = () => res([]); }); }
+
+  async function replace(newState) { state = P.L.migrate(newState); await flush(); listeners.forEach(f => f()); }
+  async function wipe() {
+    state = P.L.defaultState();
+    if (db) { await tx('files', 'readwrite', st => st.clear()); }
+    await flush(); listeners.forEach(f => f());
+  }
+  const blobToDataURL = b => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); });
+  async function exportData(withFiles) {
+    const out = { app: 'pasoapaso-enfermeria', exportedAt: new Date().toISOString(), state: JSON.parse(JSON.stringify(state)), files: {} };
+    if (withFiles) for (const k of await allFileKeys()) { const b = await getFile(k); if (b) out.files[k] = await blobToDataURL(b); }
+    return out;
+  }
+  async function importData(obj) {
+    if (!obj || obj.app !== 'pasoapaso-enfermeria' || !obj.state) throw new Error('El archivo no es una copia de Paso a Paso.');
+    for (const k in (obj.files || {})) { const blob = await (await fetch(obj.files[k])).blob(); await putFile(k, blob); }
+    await replace(obj.state);
+  }
+
+  P.S = { init, get, save, flush, onChange, putFile, getFile, delFile, replace, wipe, exportData, importData, hasDB: () => !!db };
+})(window.PAP = window.PAP || {});
+
+</script>
+<script>
+/* Recordatorios.
+   - Android (Capacitor): notificaciones LOCALES programadas con AlarmManager; llegan con la app cerrada,
+     sobreviven reinicios (receptor de arranque del plugin) y no necesitan servidor.
+   - Navegador: solo avisos mientras la página está abierta. No hay Web Push porque requiere servidor. */
+(function (P) {
+  'use strict';
+  const CAP = () => window.Capacitor;
+  const isNative = () => !!(CAP() && CAP().isNativePlatform && CAP().isNativePlatform());
+  const LN = () => isNative() && CAP().Plugins && CAP().Plugins.LocalNotifications;
+  const BASE_ID = 1000, TEST_ID = 9001, SNOOZE_ID = 9002;
+  let webTimers = [];
+  let onAction = null;
+
+  async function setup(handler) {
+    onAction = handler;
+    const ln = LN(); if (!ln) return;
+    try {
+      await ln.createChannel({ id: 'estudio', name: 'Recordatorios de estudio', description: 'Inicio de sesiones y repasos', importance: 4, visibility: 1, vibration: true });
+      await ln.registerActionTypes({ types: [{ id: 'STUDY', actions: [
+        { id: 'start', title: 'Empezar' },
+        { id: 'snooze', title: 'Posponer 30 min' },
+        { id: 'dismiss', title: 'Descartar', destructive: true }] }] });
+      ln.addListener('localNotificationActionPerformed', ev => {
+        const extra = (ev.notification && ev.notification.extra) || {};
+        if (onAction) onAction(ev.actionId, extra, ev.notification);
+      });
+    } catch (e) { console.warn('notif setup', e); }
+  }
+
+  async function status() {
+    const st = { platform: isNative() ? 'android' : 'web', permission: 'desconocido', exact: null, pending: [] };
+    const ln = LN();
+    if (ln) {
+      try { st.permission = (await ln.checkPermissions()).display; } catch (e) {}
+      try { if (ln.checkExactNotificationSetting) st.exact = (await ln.checkExactNotificationSetting()).exact_alarm; } catch (e) {}
+      try { st.pending = (await ln.getPending()).notifications || []; } catch (e) {}
+    } else if ('Notification' in window) {
+      st.permission = Notification.permission === 'default' ? 'prompt' : Notification.permission;
+      st.pending = webTimers.map(t => ({ id: t.id, title: t.title, schedule: { at: t.at } }));
+    } else st.permission = 'no-soportado';
+    return st;
+  }
+
+  async function requestPermission() {
+    const ln = LN();
+    if (ln) return (await ln.requestPermissions()).display;
+    if ('Notification' in window) { const r = await Notification.requestPermission(); return r === 'default' ? 'prompt' : r; }
+    return 'no-soportado';
+  }
+  async function openExactSettings() { const ln = LN(); if (ln && ln.changeExactNotificationSetting) return ln.changeExactNotificationSetting(); }
+
+  async function cancelAll() {
+    const ln = LN();
+    if (ln) {
+      const p = (await ln.getPending()).notifications || [];
+      const ids = p.filter(n => n.id !== TEST_ID).map(n => ({ id: n.id }));
+      if (ids.length) await ln.cancel({ notifications: ids });
+      return ids.length;
+    }
+    const n = webTimers.length; webTimers.forEach(t => clearTimeout(t.h)); webTimers = []; return n;
+  }
+
+  // Reprograma todo a partir del estado: cancela lo obsoleto y agenda lo vigente
+  async function reschedule(state) {
+    const items = P.L.notificationPlan(state, 30).slice(0, 60);
+    const cancelled = await cancelAll();
+    if (!state.settings.notif.enabled) return { cancelled, scheduled: 0 };
+    const ln = LN();
+    if (ln) {
+      const perm = (await ln.checkPermissions()).display;
+      if (perm !== 'granted') return { cancelled, scheduled: 0, error: 'Falta permiso de notificaciones' };
+      if (!items.length) return { cancelled, scheduled: 0 };
+      await ln.schedule({ notifications: items.map((it, i) => ({
+        id: BASE_ID + i, title: it.title, body: it.body, channelId: 'estudio', actionTypeId: 'STUDY',
+        schedule: { at: new Date(it.at), allowWhileIdle: true }, extra: it.extra, autoCancel: true })) });
+      return { cancelled, scheduled: items.length };
+    }
+    // Navegador: solo mientras la página esté abierta (próximas 24 h)
+    const lim = Date.now() + 864e5;
+    items.filter(it => new Date(it.at).getTime() < lim).forEach((it, i) => {
+      const ms = new Date(it.at).getTime() - Date.now();
+      const h = setTimeout(() => webShow(it.title, it.body, it.extra), ms);
+      webTimers.push({ id: BASE_ID + i, h, title: it.title, at: it.at });
+    });
+    return { cancelled, scheduled: webTimers.length, webOnly: true };
+  }
+
+  function webShow(title, body, extra) {
+    if ('Notification' in window && Notification.permission === 'granted') {
+      try { const n = new Notification(title, { body, tag: 'pap' }); n.onclick = () => { window.focus(); onAction && onAction('tap', extra || {}); }; return true; } catch (e) {}
+    }
+    return false;
+  }
+
+  async function test() {
+    const ln = LN();
+    if (ln) {
+      const perm = (await ln.checkPermissions()).display;
+      if (perm !== 'granted') { const r = await requestPermission(); if (r !== 'granted') return { ok: false, msg: 'No hay permiso de notificaciones.' }; }
+      await ln.schedule({ notifications: [{ id: TEST_ID, title: 'Prueba de Paso a Paso', body: 'Si ves esto con la app cerrada, los recordatorios funcionan.', channelId: 'estudio', actionTypeId: 'STUDY', schedule: { at: new Date(Date.now() + 15000), allowWhileIdle: true }, extra: { route: 'today' } }] });
+      return { ok: true, msg: 'Programada para dentro de 15 segundos. Cerrá la app (deslizala fuera de recientes) y esperá.' };
+    }
+    if (!('Notification' in window)) return { ok: false, msg: 'Este navegador no admite notificaciones.' };
+    if (Notification.permission !== 'granted') { const r = await requestPermission(); if (r !== 'granted') return { ok: false, msg: 'El navegador no dio permiso.' }; }
+    setTimeout(() => webShow('Prueba de Paso a Paso', 'Aviso del navegador: solo funciona con la página abierta.'), 5000);
+    return { ok: true, msg: 'Aviso del navegador en 5 segundos. En esta versión web NO llegan avisos con la página cerrada.' };
+  }
+
+  async function snooze(state, extra) {
+    const ln = LN(); let at = new Date(Date.now() + 30 * 60000);
+    const hm = String(at.getHours()).padStart(2, '0') + ':' + String(at.getMinutes()).padStart(2, '0');
+    const n = state.settings.notif;
+    if (P.L.inQuiet(hm, n.quietFrom, n.quietTo)) return { ok: false, msg: 'Cae en tu horario de descanso: no se reprograma.' };
+    if (ln) await ln.schedule({ notifications: [{ id: SNOOZE_ID, title: 'Retomemos', body: 'Una tarea pequeña y posible.', channelId: 'estudio', actionTypeId: 'STUDY', schedule: { at, allowWhileIdle: true }, extra }] });
+    else { const h = setTimeout(() => webShow('Retomemos', 'Una tarea pequeña y posible.', extra), 30 * 60000); webTimers.push({ id: SNOOZE_ID, h, title: 'Retomemos', at: at.toISOString() }); }
+    return { ok: true, msg: 'Pospuesto hasta las ' + hm + '.' };
+  }
+
+  P.N = { setup, status, requestPermission, openExactSettings, reschedule, cancelAll, test, snooze, isNative };
+})(window.PAP = window.PAP || {});
+
+</script>
+<script>
+/* Paso a Paso · Enfermería — interfaz. */
+(function (P) {
+  'use strict';
+  const L = P.L, C = P.CONTENT;
+  let S; // estado
+  const $ = sel => document.querySelector(sel);
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const unit = id => L.unitById(id);
+  const save = () => P.S.save();
+  let reschedTimer = null;
+  const resched = () => { clearTimeout(reschedTimer); reschedTimer = setTimeout(() => P.N.reschedule(S).catch(e => console.warn(e)), 400); };
+
+  // ---------- utilidades UI ----------
+  function toast(msg, ms) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => t.hidden = true, ms || 3500); }
+  function modal(html, opts) {
+    const m = $('#modal'); m.querySelector('.modal-body').innerHTML = html; m.hidden = false;
+    m.dataset.dismiss = opts && opts.noDismiss ? '0' : '1';
+    const f = m.querySelector('button, input, select, textarea'); if (f) f.focus();
+  }
+  function closeModal() { $('#modal').hidden = true; }
+  function confirmBox(text, okLabel, onOk) {
+    modal(`<p>${esc(text)}</p><div class="row"><button class="btn" data-a="modalClose">Cancelar</button><button class="btn danger" id="okBtn">${esc(okLabel)}</button></div>`);
+    $('#okBtn').onclick = () => { closeModal(); onOk(); };
+  }
+  const badge = (code, label, icon) => `<span class="badge b-${code}"><span aria-hidden="true">${icon}</span> ${esc(label)}</span>`;
+  const statusBadge = u => { const st = L.unitStatus(S, u); return badge(st.code, st.label, st.icon); };
+  const levelBadge = lvl => ({
+    complementario: '<span class="badge b-comp">Complementario · pendiente de validar</span>',
+    confirmado: '<span class="badge b-ok">Confirmado con apunte</span>',
+    dudosa: '<span class="badge b-dud">Transcripción dudosa</span>',
+    transcripcion: '<span class="badge b-dud">Transcripción provisional</span>',
+    pendiente: '<span class="badge b-pend">Pendiente de validar</span>',
+    demo: '<span class="badge b-demo">Dato de demostración</span>'
+  }[lvl] || '');
+  const qLevel = q => (S.qFlags[q.id] === 'validada' ? 'confirmado' : q.level || 'complementario');
+  const hoursText = m => m >= 60 ? (Math.round(m / 6) / 10).toString().replace('.', ',') + ' h' : m + ' min';
+
+  // ---------- navegación ----------
+  const routes = {};
+  function go(h) { if (location.hash === h) render(); else location.hash = h; }
+  function render() {
+    const h = location.hash || '#/hoy';
+    const [path, arg] = h.slice(2).split('/');
+    const fn = routes[path] || routes.hoy;
+    const inSession = path === 'sesion' || path === 'quiz';
+    document.body.classList.toggle('in-session', inSession);
+    document.querySelectorAll('nav.tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href').slice(2).split('/')[0] === path ? 'page' : 'false'));
+    $('#view').innerHTML = fn(arg) || '';
+    const after = routes[path + '_after']; if (after) after(arg);
+    window.scrollTo(0, 0);
+    const h1 = $('#view h1, #view h2'); if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
+    updateTimerPill();
+  }
+
+  // =====================================================================
+  // HOY
+  // =====================================================================
+  routes.hoy = () => {
+    const t = L.today(), task = L.nextTask(S);
+    const daysLeft = L.diffDays(t, S.dates.exam);
+    const due = L.dueReviews(S);
+    const day = L.planDay(S, t);
+    const missed = L.missedUnits(S);
+    const cap = L.capacityReport(S);
+    const ev = L.evidenceMessages(S);
+    let est = '';
+    if (task.type === 'study') est = task.mini ? 'Versión mínima · 15–20 min' : 'Sesión de ' + S.settings.focusMin + ' min para empezar';
+    if (task.type === 'review') est = 'Unos 10–15 min';
+    if (task.type === 'resume') est = 'Seguís donde dejaste';
+    if (task.type === 'simulacro') est = 'Escrito u oral, a tu ritmo';
+    return `
+<h1>${S.profile.name ? 'Hola, ' + esc(S.profile.name) : 'Hola'}</h1>
+<p class="muted">${daysLeft > 0 ? `Faltan ${daysLeft} días para el examen (${esc(L.fmtDate(S.dates.exam, { day: 'numeric', month: 'numeric' }))}).` : daysLeft === 0 ? 'Hoy es el examen. Un repaso breve alcanza.' : 'La fecha de examen ya pasó: podés cambiarla en Ajustes.'}</p>
+<section class="card hero" aria-labelledby="nt">
+  <p class="eyebrow">Tu siguiente tarea</p>
+  <h2 id="nt">${esc(task.label)}</h2>
+  ${task.ahead ? '<p class="muted small">Hoy no hay nada planificado: esto es lo que sigue.</p>' : ''}
+  <p class="muted">${esc(est)}</p>
+  <button class="btn primary big" data-a="startTask">Empezar</button>
+  ${task.type !== 'simulacro' && task.unit ? `<button class="btn link" data-a="startMini" data-u="${task.unit}">¿Poca energía? Hacé 10 minutos</button>` : ''}
+</section>
+${ev.length ? `<p class="evidence">${esc(ev[ev.length - 1])}</p>` : ''}
+${!S.profile.onboarded ? welcomeCard() : ''}
+${missed.length ? `<section class="card"><h2 class="h3">Quedó pendiente de días anteriores</h2><p class="muted small">No se suma solo a hoy: elegí qué te resulta posible.</p>
+${missed.map(u => `<div class="missed"><strong>${esc(unit(u).short)}</strong><div class="chips">
+<button class="chip" data-a="move" data-u="${u}" data-how="hoy">Hacerlo hoy</button>
+<button class="chip" data-a="move" data-u="${u}" data-how="minima">Versión mínima hoy</button>
+<button class="chip" data-a="move" data-u="${u}" data-how="repartir">Repartir en próximos días</button>
+<button class="chip" data-a="move" data-u="${u}" data-how="recuperacion">Al día de recuperación</button></div></div>`).join('')}</section>` : ''}
+<details class="card"><summary>Plan de hoy y repasos (${(day ? day.units.length : 0) + due.length})</summary>
+  <ul class="list">${day && day.units.length ? day.units.map(u => `<li><a href="#/tema/${u}">${esc(unit(u).title)}</a> ${statusBadge(u)}${day.mini && day.mini.includes(u) ? ' <span class="badge">mínima</span>' : ''}</li>`).join('') : `<li class="muted">${day ? kindLabel(day.kind) : 'Sin plan para hoy.'}</li>`}</ul>
+  ${due.length ? `<p class="small"><strong>Repasos pendientes:</strong></p><ul class="list">${due.map(u => `<li>${esc(unit(u).short)} <button class="chip" data-a="startReview" data-u="${u}">Repasar</button></li>`).join('')}</ul>` : '<p class="muted small">No hay repasos pendientes hoy.</p>'}
+  <p class="small">Hoy tenés ${hoursText(L.hoursFor(S, t) * 60)} disponibles; lo planificado suma ~${hoursText(L.minutesPlanned(S, t))}.</p>
+</details>
+${!cap.ok ? `<p class="notice">Con tu disponibilidad actual, el plan necesita ~${hoursText(cap.need)} y tenés ~${hoursText(cap.have)}. <a href="#/ajustes/plan">Ver opciones realistas</a></p>` : ''}
+`;
+  };
+  function kindLabel(k) { return { estudio: 'Estudio', recuperacion: 'Recuperación de atrasos', simulacro: 'Simulacro y corrección', simulacro2: 'Segundo simulacro, repaso dirigido y cierre temprano', repaso: 'Repaso breve opcional' }[k] || k; }
+  function welcomeCard() {
+    return `<section class="card soft"><h2 class="h3">Antes de empezar (opcional)</h2>
+<p class="small muted">Podés completarlo ahora o más tarde en Ajustes. Nada de esto es obligatorio.</p>
+<label>¿Cómo querés que te llame?<input id="wName" value="${esc(S.profile.name)}" autocomplete="given-name"></label>
+<label>¿Qué tanto viste antes de estos temas?<select id="wPrior">${['', 'Casi nada', 'Algo', 'Bastante'].map(o => `<option ${S.profile.prior === o ? 'selected' : ''}>${o}</option>`).join('')}</select></label>
+<label>Modalidad del examen<select id="wMod">${['desconocido', 'oral', 'escrito', 'práctico'].map(o => `<option ${S.profile.modality === o ? 'selected' : ''}>${o}</option>`).join('')}</select></label>
+<label>Horas efectivas por día (promedio)<input id="wHours" type="number" min="0.5" max="12" step="0.5" value="${S.availability.defaultHours}" inputmode="decimal"></label>
+<div class="row"><button class="btn" data-a="welcomeSkip">Ahora no</button><button class="btn primary" data-a="welcomeSave">Guardar</button></div></section>`;
+  }
+
+  // =====================================================================
+  // TEMAS
+  // =====================================================================
+  routes.temas = () => `<h1>Temas</h1>
+<p class="small muted">Programa cargado como <strong>transcripción provisional</strong> de las fotos. Falta una hoja y hay renglones dudosos.</p>
+${C.blocks.map(b => `<section class="card"><h2 class="h3">${b.n}. ${esc(b.title)}</h2>
+${b.missing ? '<p class="muted small">Hoja faltante: espacio pendiente. No se inventan contenidos.</p>' : ''}
+<ul class="list">${C.units.filter(u => u.block === b.n).map(u => { const r = S.reviews[u.id]; return `<li><a class="unit-link" href="#/tema/${u.id}"><span>${esc(u.title)}</span><span class="meta">${statusBadge(u.id)}${r && r.next ? ` <span class="small muted">Próx. repaso: ${esc(L.fmtDay(r.next))}</span>` : ''}</span></a></li>`; }).join('')}</ul></section>`).join('')}
+<section class="card"><h2 class="h3">Recursos pendientes de buscar</h2><p class="small">${C.pendingResources.map(esc).join(' · ')}</p><p class="small muted">No se inventaron enlaces.</p></section>`;
+
+  routes.tema = id => {
+    const u = unit(id); if (!u) return '<p>Tema no encontrado.</p>';
+    const b = C.blocks.find(x => x.n === u.block);
+    const st = L.unitStatus(S, id), perf = L.performance(S, id), conf = L.confidence(S, id), r = S.reviews[id], cal = L.calibration(S, id);
+    const vids = C.videos.filter(v => v.unit === id);
+    const srcs = S.sources.filter(x => x.units.includes(id));
+    const qs = L.allQuestions(S).filter(q => q.unit === id);
+    return `<p><a href="#/temas">← Temas</a></p><h1>${esc(u.title)}</h1>
+<p>${statusBadge(id)}</p>
+<div class="row">${S.started[id] ? `<button class="btn primary" data-a="startReview" data-u="${id}">Repasar</button>` : ''}<button class="btn ${S.started[id] ? '' : 'primary'}" data-a="startStudy" data-u="${id}">${S.started[id] ? 'Sesión completa' : 'Estudiar este tema'}</button></div>
+<section class="card"><h2 class="h3">Estado</h2>
+<dl class="kv"><dt>Desempeño observado</dt><dd>${perf ? perf.pct + ' % en las últimas comprobaciones (' + perf.n + ' preguntas)' : 'Sin comprobaciones todavía'}</dd>
+<dt>Confianza percibida</dt><dd>${conf ? conf.capable + ' de 5' + (conf.hardest ? ' · cuesta: ' + esc(conf.hardest) : '') : 'Sin registrar'}</dd>
+<dt>Último repaso</dt><dd>${r && r.last ? esc(L.fmtDay(r.last)) : '—'}</dd><dt>Próximo repaso</dt><dd>${r && r.next ? esc(L.fmtDay(r.next)) : '—'}</dd></dl>
+${cal ? `<p class="evidence">${esc(cal.text)}</p>` : ''}
+${st.crit && st.crit.length ? `<p class="notice">Hay un error de cuidado para revisar: ${st.crit.map(esc).join(', ')}.</p>` : ''}</section>
+<section class="card"><h2 class="h3">Programa ${levelBadge('transcripcion')}</h2>
+${u.missing ? '<p>Este espacio queda pendiente hasta conseguir la hoja. Cuando la tengas, subila en Material y escribí los temas.</p>' : `<ul class="list">${b.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`}
+${u.partial ? '<p class="small notice">El resto del bloque digestivo está pendiente de verificar.</p>' : ''}</section>
+<section class="card"><h2 class="h3">Material</h2>
+${srcs.length ? srcs.map(sourceCard).join('') : '<p class="muted small">Todavía no cargaste material de este tema.</p>'}
+<div class="row"><label class="btn file">Subir foto, PDF o texto<input type="file" accept="image/*,application/pdf,text/plain" multiple data-a="upload" data-u="${id}" hidden></label><button class="btn" data-a="newNote" data-u="${id}">Escribir apunte</button></div></section>
+${u.diseases.length ? `<section class="card"><h2 class="h3">Fichas por enfermedad</h2><p class="small muted">Completalas con tu apunte. Lo vacío se muestra como pendiente de validar.</p>${u.diseases.map(d => fichaCard(id, d)).join('')}</section>` : ''}
+${u.diagram ? `<section class="card"><h2 class="h3">Imagen</h2>${diagramBlock(u.diagram, 'tema')}</section>` : ''}
+<section class="card"><h2 class="h3">Videos</h2>${vids.length ? vids.map(videoCard).join('') : '<p class="muted small">Sin video seleccionado. Recurso pendiente.</p>'}</section>
+<section class="card"><h2 class="h3">Preguntas (${qs.length})</h2><p class="small muted">Banco complementario escrito para la app: validalo con tu apunte. Podés marcar cada pregunta.</p>
+<details><summary>Ver preguntas</summary>${qs.map(q => `<div class="qrow"><p>${esc(q.prompt)}</p><p>${levelBadge(qLevel(q))} ${q.critical ? '<span class="badge b-crit">Cuidado crítico</span>' : ''}</p>
+<div class="chips"><button class="chip" data-a="qflag" data-q="${q.id}" data-v="validada" aria-pressed="${S.qFlags[q.id] === 'validada'}">Coincide con mi apunte</button><button class="chip" data-a="qflag" data-q="${q.id}" data-v="no-coincide">No coincide con la cátedra</button></div></div>`).join('')}
+${Object.keys(S.qFlags).some(k => S.qFlags[k] === 'no-coincide' && (L.qById(S, k) || {}).unit === id) ? `<p class="small">Hay preguntas ocultas por no coincidir. <button class="chip" data-a="qunhide" data-u="${id}">Mostrar de nuevo</button></p>` : ''}</details>
+<button class="btn" data-a="addQuestion" data-u="${id}">Agregar pregunta desde mi apunte</button></section>`;
+  };
+
+  function sourceCard(src) {
+    return `<div class="src" data-src="${src.id}"><p><strong>${esc(src.name)}</strong> <span class="small muted">${esc(src.kind)}</span> ${levelBadge(src.textStatus === 'confirmada' ? 'confirmado' : src.text ? 'dudosa' : '')}</p>
+${src.kind === 'foto' ? `<img class="thumb" data-file="${src.fileKey}" alt="Foto subida: ${esc(src.name)}">` : ''}
+${src.text ? `<details><summary>Texto (${src.textStatus === 'confirmada' ? 'confirmado' : 'revisar'})</summary><pre class="srctext">${esc(src.text)}</pre></details>` : ''}
+<div class="chips"><button class="chip" data-a="editSource" data-id="${src.id}">${src.text ? 'Revisar texto' : 'Extraer o escribir texto'}</button>${src.fileKey ? `<button class="chip" data-a="openFile" data-id="${src.id}">Abrir</button>` : ''}<button class="chip" data-a="delSource" data-id="${src.id}">Quitar</button></div></div>`;
+  }
+  function fichaCard(uid, dis) {
+    const f = ((S.fichas[uid] || {})[dis]) || {};
+    const done = C.diseaseSections.filter(sec => f[sec] && f[sec].text).length;
+    return `<details class="ficha"><summary>${esc(dis)} <span class="small muted">${done}/${C.diseaseSections.length}</span></summary>
+${C.diseaseSections.map((sec, i) => { const e = f[sec] || {}; return `<div class="fsec"><p><strong>${esc(sec)}</strong> ${e.text ? levelBadge(e.status || 'dudosa') : levelBadge('pendiente')}</p>${e.text ? `<p class="small">${esc(e.text)}</p>` : ''}<button class="chip" data-a="editFicha" data-u="${uid}" data-d="${esc(dis)}" data-i="${i}">${e.text ? 'Editar' : 'Completar'}</button></div>`; }).join('')}</details>`;
+  }
+
+  function videoCard(v) {
+    const vs = S.videos[v.id] || {};
+    const status = vs.status === 'roto' ? badge('roto', 'Informado como roto', '✕') : vs.status === 'verificado' ? badge('ok', 'Verificado por vos', '✓') : v.check === 'meta' ? '<span class="badge b-dud">Título y canal confirmados; disponibilidad sin verificar</span>' : '<span class="badge b-pend">Seleccionado · pendiente de verificar</span>';
+    return `<div class="video" id="v-${v.id}"><p><strong>${esc(v.topic)}</strong><br><span class="small">${esc(v.author)}</span></p><p>${status} <span class="badge">Requiere internet</span></p>
+${v.metaTitle ? `<p class="small muted">Título publicado: ${esc(v.metaTitle)}</p>` : ''}${vs.title ? `<p class="small muted">Verificado: “${esc(vs.title)}” · ${esc(vs.author || '')}</p>` : ''}
+<p class="small"><strong>Qué observar:</strong> ${esc(v.observe)}</p><p class="small"><strong>Cubre:</strong> ${esc(v.covers)}. <strong>Falta completar:</strong> ${esc(v.missing)}</p>
+<div class="player" id="pl-${v.id}"></div>
+<div class="chips"><button class="chip" data-a="playVideo" data-id="${v.id}">Reproducir aquí</button><a class="chip" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" data-a="extVideo" data-id="${v.id}">Abrir en YouTube</a>
+<button class="chip" data-a="checkVideo" data-id="${v.id}">Comprobar enlace</button><button class="chip" data-a="videoOk" data-id="${v.id}">Lo vi: coincide</button><button class="chip" data-a="videoBroken" data-id="${v.id}">Informar enlace roto</button>
+<button class="chip" data-a="videoQuiz" data-u="${v.unit}">3 preguntas después del video</button></div></div>`;
+  }
+
+  // Imagen con rótulos ocultables
+  function diagramBlock(key, ctx) {
+    const d = C.diagrams[key]; if (!d) return '';
+    return `<figure class="diagram" data-dg="${key}" data-ctx="${ctx}"><figcaption><strong>${esc(d.title)}</strong></figcaption>
+<div class="svgwrap" role="img" aria-label="${esc(d.alt)}">${d.svg.replace(' role="img"', ' aria-hidden="true" focusable="false"')}</div>
+<p class="small notice">Esquema didáctico creado para esta app: no es una imagen anatómica de referencia y está pendiente de revisión experta. Imagen validada con licencia: pendiente (sugerencia: OpenStax Anatomy & Physiology, CC BY 4.0, o Wikimedia Commons con autor y licencia).</p>
+<div class="chips"><button class="chip" data-a="dgHide" data-dg="${key}">Ocultar rótulos y responder</button></div><div class="dgquiz" hidden></div></figure>`;
+  }
+
+  // =====================================================================
+  // SESIÓN
+  // =====================================================================
+  const STEP_LABELS = { checkin: 'Cómo estás', objetivo: 'Objetivo', recuerdo: 'Recordar algo anterior', diagnostico: 'Evaluación inicial breve', video: 'Video', lectura: 'Lectura e imagen', explicar: 'Explicar sin mirar', practica: 'Preguntas, caso y corrección', cierre: 'Cierre y próximo repaso' };
+
+  function startSession(uid, kind) {
+    if (S.active && S.active.unit === uid) return go('#/sesion');
+    if (S.active) { return confirmBox('Tenés una sesión sin terminar de ' + unit(S.active.unit).short + '. ¿La dejás guardada y empezás otra?', 'Empezar otra', () => { S.active = null; startSession(uid, kind); }); }
+    const u = unit(uid);
+    const first = !S.checks.some(c => c.unit === uid) && !S.started[uid];
+    let steps;
+    if (kind === 'review') steps = ['checkin', 'objetivo', 'explicar', 'practica', 'cierre'];
+    else if (kind === 'mini') steps = ['objetivo', 'practica', 'cierre'];
+    else steps = ['checkin', 'objetivo', 'recuerdo', first ? 'diagnostico' : null, C.videos.some(v => v.unit === uid) ? 'video' : null, 'lectura', 'explicar', 'practica', 'cierre'].filter(Boolean);
+    if (!S.settings.askFeelings) steps = steps.filter(x => x !== 'checkin');
+    const recall = kind === 'study' ? L.recallQuestion(S, uid) : null;
+    if (!recall) steps = steps.filter(x => x !== 'recuerdo');
+    const diag = steps.includes('diagnostico') ? L.pickQuestions(S, uid, 2).filter(q => q.type === 'mc').slice(0, 2) : [];
+    if (steps.includes('diagnostico') && !diag.length) steps = steps.filter(x => x !== 'diagnostico');
+    const nQ = kind === 'mini' ? 2 : kind === 'review' ? 4 : 4;
+    const prac = L.pickQuestions(S, uid, nQ, { needOpen: kind !== 'mini', exclude: diag.map(q => q.id) });
+    S.active = { id: L.uid(), unit: uid, kind, steps, step: 0, startedAt: Date.now(), date: L.today(),
+      recall: recall ? recall.id : null, diag: diag.map(q => q.id), prac: prac.map(q => q.id), qi: 0, ans: {}, explain: '', explainHits: [],
+      timer: { mode: 'focus', min: kind === 'mini' ? 10 : S.settings.focusMin, endsAt: Date.now() + (kind === 'mini' ? 10 : S.settings.focusMin) * 60000 } };
+    S.muteUntil = S.active.timer.endsAt;
+    save(); resched();
+    go('#/sesion');
+  }
+
+  routes.sesion = () => {
+    const a = S.active; if (!a) { setTimeout(() => go('#/hoy')); return ''; }
+    const u = unit(a.unit), step = a.steps[a.step];
+    const head = `<div class="sess-head"><button class="btn link" data-a="sessExit">Salir (se guarda)</button><span class="small">Paso ${a.step + 1} de ${a.steps.length}</span></div>
+<p class="eyebrow">${esc(u.short)} · ${a.kind === 'review' ? 'Repaso' : a.kind === 'mini' ? 'Sesión mínima' : 'Sesión'}</p><h1>${esc(STEP_LABELS[step])}</h1>
+<div class="progress" role="progressbar" aria-label="Avance de la sesión" aria-valuemin="1" aria-valuemax="${a.steps.length}" aria-valuenow="${a.step + 1}"><span style="width:${Math.round(100 * (a.step + 1) / a.steps.length)}%"></span></div>`;
+    return head + `<div id="stepbody">${stepBody(step, a, u)}</div>`;
+  };
+  routes.sesion_after = () => { loadThumbs(); };
+
+  function nextBtn(label) { return `<button class="btn primary big" data-a="stepNext">${esc(label || 'Seguir')}</button>`; }
+
+  function stepBody(step, a, u) {
+    switch (step) {
+      case 'checkin': {
+        const scale = (k, q) => `<fieldset class="scale"><legend>${q}</legend>${[1, 2, 3, 4, 5].map(n => `<label><input type="radio" name="${k}" value="${n}"><span>${n}</span></label>`).join('')}</fieldset>`;
+        return `<p class="muted">Opcional. Sirve para ajustar la sesión, no para diagnosticar nada.</p>
+${scale('energy', '¿Cómo está tu energía? (1 baja · 5 alta)')}${scale('focus', '¿Cómo está tu concentración?')}${scale('worry', '¿Cuánta preocupación sentís? (1 poca · 5 mucha)')}
+<div class="row"><button class="btn" data-a="checkinSkip">Omitir</button><button class="btn primary" data-a="checkinSave">Guardar y seguir</button></div>`;
+      }
+      case 'objetivo': {
+        const qs = a.prac.map(id => L.qById(S, id)).filter(Boolean);
+        const target = qs.length ? qs.map(q => q.concept.replace(/-/g, ' ')).slice(0, 3).join(', ') : 'el material del tema';
+        const obj = a.kind === 'review' ? `Explicar sin mirar y responder preguntas de ${u.short}, con otra formulación que la vez anterior.` : a.kind === 'mini' ? `Diez minutos: responder 2 preguntas de ${u.short} y ver la corrección.` : `Al terminar, poder explicar y aplicar: ${target}.`;
+        a.objective = obj;
+        return `<p class="lead">${esc(obj)}</p>${a.kind === 'mini' ? '<p class="evidence">Hoy alcanza con empezar por diez minutos.</p>' : ''}
+${u.missing ? '<p class="notice">Este tema no tiene material todavía. Si conseguiste la hoja, cargala primero en Temas → Material.</p>' : ''}
+<p class="small muted">Bloque de foco: ${a.timer.min} min. Podés descansar antes o extenderlo.</p>${nextBtn('Empezar')}`;
+      }
+      case 'recuerdo': {
+        const q = L.qById(S, a.recall);
+        return `<p class="muted">Antes de lo nuevo, recuperá algo que ya estudiaste (${esc(unit(q.unit).short)}).</p>${questionCard(q, 'recall')}`;
+      }
+      case 'diagnostico': {
+        const q = L.qById(S, a.diag[a.qi] || a.diag[0]);
+        return `<p class="muted">No cuenta para tu desempeño: sirve para ver de dónde partís. Si no sabés, elegí lo que te parezca.</p>${questionCard(q, 'diag')}`;
+      }
+      case 'video': {
+        const vids = C.videos.filter(v => v.unit === a.unit);
+        return `<p class="muted">Opcional. Mirar el video no demuestra aprendizaje: después lo comprobamos con preguntas.</p>${vids.map(videoCard).join('')}
+<p class="small muted">Si se abre YouTube afuera, al volver la sesión sigue en este paso.</p><div class="row"><button class="btn" data-a="stepNext">Saltar video</button>${nextBtn('Ya lo vi, seguir')}</div>`;
+      }
+      case 'lectura': {
+        const srcs = S.sources.filter(x => x.units.includes(a.unit));
+        return `<p class="muted">Leé tu apunte con atención a lo que dice el objetivo. Después vas a explicarlo sin mirar.</p>
+${srcs.length ? srcs.map(sourceCard).join('') : `<p class="notice">No cargaste apunte de este tema: usá tu apunte en papel. Para tenerlo acá, subilo en Temas → ${esc(u.short)} → Material.</p>`}
+${u.missing ? '' : `<details><summary>Temas del programa (transcripción provisional)</summary><ul class="list">${C.blocks.find(b => b.n === u.block).items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></details>`}
+${u.diagram ? diagramBlock(u.diagram, 'sesion') : '<p class="small muted">Sin imagen para este tema todavía.</p>'}${nextBtn('Terminé de leer')}`;
+      }
+      case 'explicar': {
+        const keys = keyPoints(a.unit);
+        if (a.explainDone) return `<p class="muted">Compará tu explicación con estos puntos clave (salen del banco complementario):</p>
+<ul class="checklist">${keys.map((k, i) => `<li><label><input type="checkbox" data-a="explainHit" data-i="${i}" ${a.explainHits.includes(i) ? 'checked' : ''}> ${esc(k)}</label></li>`).join('')}</ul>
+<p class="small muted">Lo que no marcaste es lo que conviene mirar en el apunte. No cuenta como nota.</p>${nextBtn('Seguir a las preguntas')}`;
+        return `<p class="lead">Sin mirar el apunte, explicá con tus palabras lo principal del tema.</p>
+<textarea id="explainTxt" rows="6" placeholder="Escribí lo que recuerdes…" aria-label="Tu explicación">${esc(a.explain)}</textarea>
+${oralTools()}<div class="row"><button class="btn" data-a="explainDone" data-oral="1">Lo dije en voz alta</button><button class="btn primary" data-a="explainDone">Comparar</button></div>`;
+      }
+      case 'practica': {
+        if (!a.prac.length) return `<p class="notice">No hay preguntas disponibles para este tema todavía${u.missing ? ' (falta material)' : ''}. Podés agregar preguntas desde tu apunte en Temas.</p>${nextBtn('Ir al cierre')}`;
+        const q = L.qById(S, a.prac[a.qi]);
+        return `<p class="small muted">Pregunta ${a.qi + 1} de ${a.prac.length}</p>${questionCard(q, 'prac')}`;
+      }
+      case 'cierre': return closingBody(a, u);
+    }
+    return '';
+  }
+
+  function keyPoints(uid) {
+    const out = [];
+    L.allQuestions(S).filter(q => q.unit === uid && q.criteria).forEach(q => q.criteria.forEach(c => { if (out.length < 6 && !out.includes(c)) out.push(c); }));
+    return out;
+  }
+  function oralTools() {
+    return `<details class="oral"><summary>Grabarme (opcional)</summary><p class="small">El audio queda solo en esta pantalla para que te escuches; no se guarda ni se envía.</p>
+<label class="small"><input type="checkbox" id="recConsent"> Acepto grabar mi voz en este dispositivo</label>
+<div class="row"><button class="btn" data-a="recStart">Grabar</button><button class="btn" data-a="recStop" disabled>Detener</button></div><audio id="recAudio" controls hidden></audio></details>`;
+  }
+
+  // ---------- Tarjeta de pregunta ----------
+  function questionCard(q, ctx) {
+    if (!q) return '<p>Pregunta no disponible.</p>';
+    const a = ctx === 'quiz' ? QZ : S.active;
+    const st = a.ans[q.id] = a.ans[q.id] || {};
+    const head = `<div class="q"><p class="qmeta">${levelBadge(qLevel(q))} ${q.critical ? '<span class="badge b-crit">Cuidado crítico</span>' : ''} ${q.type === 'case' ? '<span class="badge">Caso</span>' : ''}</p>
+<p class="qprompt">${esc(q.prompt)}</p>`;
+    let body = '';
+    if (q.type === 'mc') {
+      const order = st.order || (st.order = shuffle(q.options.map((_, i) => i)));
+      body = `<div class="opts" role="group" aria-label="Opciones">${order.map(i => {
+        let cls = ''; if (st.done) cls = i === q.answer ? 'right' : (i === st.choice ? 'wrong' : '');
+        return `<button class="opt ${cls}" data-a="mcPick" data-q="${q.id}" data-i="${i}" data-ctx="${ctx}" ${st.done ? 'disabled' : ''}>${esc(q.options[i])}${st.done && i === q.answer ? ' <span class="sr">(correcta)</span> ✓' : ''}${st.done && i === st.choice && i !== q.answer ? ' <span class="sr">(tu respuesta)</span> ✕' : ''}</button>`;
+      }).join('')}</div>`;
+      if (st.done) body += feedback(q, st, ctx);
+    } else {
+      if (!st.revealed) {
+        body = `<textarea id="ans-${q.id}" rows="5" placeholder="${st.oral ? 'Respondé en voz alta. Si querés, anotá palabras clave.' : 'Escribí tu respuesta…'}" aria-label="Tu respuesta">${esc(st.text || '')}</textarea>
+${st.hintShown ? `<p class="hint">Pista: ${esc(q.hint)}</p>` : ''}
+<div class="chips">${q.hint && !st.hintShown ? `<button class="chip" data-a="hint" data-q="${q.id}" data-ctx="${ctx}">Ver pista</button>` : ''}<button class="chip" data-a="toggleOral" data-q="${q.id}" data-ctx="${ctx}">${st.oral ? 'Responder por escrito' : 'Responder en voz alta'}</button></div>
+${st.oral ? oralTools() : ''}
+<div class="row"><button class="btn" data-a="reveal" data-q="${q.id}" data-ctx="${ctx}" data-nose="1">No sé</button><button class="btn primary" data-a="reveal" data-q="${q.id}" data-ctx="${ctx}">Corregir</button></div>`;
+      } else if (!st.done) {
+        body = `${st.text ? `<div class="mine"><p class="small muted">Tu respuesta</p><p>${esc(st.text)}</p></div>` : st.nose ? '' : '<p class="small muted">Respondiste en voz alta.</p>'}
+<div class="expected"><p class="small muted">Respuesta esperada</p><p>${esc(q.expected)}</p></div>
+${st.nose ? '' : `<fieldset class="criteria"><legend>Criterios visibles: marcá lo que tu respuesta incluyó</legend>${q.criteria.map((c, i) => `<label><input type="checkbox" name="crit" value="${i}"> ${esc(c)}</label>`).join('')}</fieldset>
+${q.critical ? `<fieldset class="criteria crit"><legend>¿Tu respuesta incluyó alguno de estos errores de cuidado?</legend>${q.pitfalls.map((c, i) => `<label><input type="checkbox" name="pit" value="${i}"> ${esc(c)}</label>`).join('')}</fieldset>` : ''}`}
+<p class="small muted">Autoevaluación guiada. No hay corrección con IA en esta versión.</p>
+<button class="btn primary" data-a="grade" data-q="${q.id}" data-ctx="${ctx}">${st.nose ? 'Entendido, seguir' : 'Confirmar evaluación'}</button>`;
+      } else body = `<div class="expected"><p class="small muted">Respuesta esperada</p><p>${esc(q.expected)}</p></div>` + feedback(q, st, ctx);
+    }
+    return head + body + '</div>';
+  }
+  function feedback(q, st, ctx) {
+    const ok = st.score >= 0.7 && !st.critical;
+    const msg = ok ? (st.score === 1 ? 'Bien.' : 'Bastante bien: mirá lo que faltó.') : 'Esta duda nos muestra qué conviene practicar. Vuelve otro día con otra formulación.';
+    return `<div class="fb ${ok ? 'ok' : 'no'}" role="status" aria-live="polite"><p><strong>${ok ? '✓' : '△'} ${esc(msg)}</strong>${q.type !== 'mc' ? ` <span class="small">(${Math.round(st.score * 100)} %)</span>` : ''}</p>
+${st.critical ? '<p class="notice">Marcaste un error de cuidado: queda señalado hasta que lo resuelvas en otra comprobación.</p>' : ''}
+<p>${esc(q.explanation)}</p><p class="small muted">Para validar: ${esc(q.ref)}</p></div>
+<button class="btn primary big" data-a="qNext" data-ctx="${ctx}">Seguir</button>`;
+  }
+  function shuffle(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
+
+  function recordAttempt(q, st, ctx) {
+    const kind = ctx === 'diag' ? 'diagnostico' : ctx === 'recall' ? 'recuerdo' : ctx === 'quiz' ? QZ.kind : (S.active.kind === 'review' ? 'repaso' : 'sesion');
+    const att = { id: L.uid(), qid: q.id, unit: q.unit, ts: Date.now(), date: L.today(), kind, score: st.score, open: L.isOpen(q), hint: !!st.hintShown, critical: !!st.critical, counted: ctx !== 'diag', oral: !!st.oral };
+    S.attempts.push(att);
+    if (ctx !== 'diag') L.registerAttemptForRetry(S, q, att);
+    return att;
+  }
+
+  function closingBody(a, u) {
+    if (!a.closed) {
+      const atts = S.attempts.filter(x => a.attemptIds && a.attemptIds.includes(x.id) && x.unit === a.unit && x.counted);
+      const res = atts.length ? L.recordCheck(S, a.unit, a.kind, atts) : null;
+      if (!S.started[a.unit] && a.kind !== 'mini') S.started[a.unit] = a.date;
+      if (a.kind === 'mini' && !S.started[a.unit]) S.started[a.unit] = a.date;
+      S.sessions.push({ id: a.id, unit: a.unit, kind: a.kind, start: a.startedAt, end: Date.now(), minutes: Math.round((Date.now() - a.startedAt) / 60000) });
+      a.closed = true; a.result = res ? { pct: Math.round(res.check.pct * 100), n: res.check.n, next: res.rev.next, adjusted: res.rev.adjusted } : null;
+      if (!res && !S.reviews[a.unit]) L.scheduleNext(S, a.unit, 0.5);
+      save(); resched();
+    }
+    const r = a.result, rev = S.reviews[a.unit];
+    const ev = L.evidenceMessages(S);
+    return `${r ? `<p class="lead">Respondiste ${r.n} preguntas con ${r.pct} % de aciertos según la corrección.</p>` : '<p class="lead">Sesión registrada.</p>'}
+<p>Próximo repaso de ${esc(u.short)}: <strong>${rev && rev.next ? esc(L.fmtDate(rev.next, { weekday: 'long', day: 'numeric', month: 'numeric' })) : 'sin fecha (muy cerca del examen)'}</strong>.</p>
+<p class="small muted">Intervalos 1 · 3 · 7 días como regla inicial de diseño, ajustados a tu resultado${rev && rev.adjusted ? ' y acortados por la cercanía del examen' : ''}.</p>
+${ev.length ? `<p class="evidence">${esc(ev[ev.length - 1])}</p>` : ''}
+<fieldset class="scale"><legend>¿Qué tan capaz te sentís de explicarlo sin mirar? (opcional)</legend>${[1, 2, 3, 4, 5].map(n => `<label><input type="radio" name="capable" value="${n}"><span>${n}</span></label>`).join('')}</fieldset>
+<fieldset class="chips-fs"><legend>¿Qué te cuesta más? (opcional)</legend>${['entender', 'recordar', 'diferenciar', 'aplicar'].map(h => `<label class="chip"><input type="radio" name="hardest" value="${h}"> ${h}</label>`).join('')}</fieldset>
+<button class="btn primary big" data-a="sessFinish">Terminar</button>`;
+  }
+
+  // ---------- Temporizador de foco ----------
+  let tick = null;
+  function updateTimerPill() {
+    const pill = $('#timer'); const a = S && S.active;
+    if (!a || !a.timer || a.closed) { pill.hidden = true; return; }
+    pill.hidden = false;
+    const ms = Math.max(0, a.timer.endsAt - Date.now());
+    const m = Math.floor(ms / 60000), s = Math.floor(ms % 60000 / 1000);
+    pill.textContent = (a.timer.mode === 'focus' ? 'Foco ' : 'Descanso ') + m + ':' + String(s).padStart(2, '0');
+    pill.className = 'timer ' + a.timer.mode;
+    if (ms === 0 && !a.timer.notified) { a.timer.notified = true; save(); timerEnded(); }
+  }
+  function timerEnded() {
+    const a = S.active;
+    if (a.timer.mode === 'break') { $('#breakOverlay').hidden = true; startFocus(S.settings.focusMin); toast('Volvemos. Retomemos con una tarea pequeña.'); return; }
+    const typing = document.activeElement && document.activeElement.tagName === 'TEXTAREA';
+    const banner = $('#timeBanner');
+    banner.innerHTML = `<p>${typing ? 'Terminó el bloque de foco. Terminá esta respuesta con calma y después descansá.' : 'Terminó el bloque de foco.'}</p>
+<div class="row"><button class="btn" data-a="extend">+5 min</button><button class="btn primary" data-a="takeBreak">Descansar ${S.settings.breakMin} min</button></div>`;
+    banner.hidden = false;
+  }
+  function startFocus(min) { const a = S.active; if (!a) return; a.timer = { mode: 'focus', min, endsAt: Date.now() + min * 60000 }; S.muteUntil = a.timer.endsAt; save(); resched(); }
+  function startBreak() {
+    const a = S.active; if (!a) return;
+    a.timer = { mode: 'break', min: S.settings.breakMin, endsAt: Date.now() + S.settings.breakMin * 60000 }; save();
+    $('#timeBanner').hidden = true;
+    const ideas = ['Levantate y caminá un poco.', 'Mirá algo lejano por la ventana unos segundos.', 'Estirá cuello y hombros.', 'Tomá agua.'];
+    $('#breakOverlay').innerHTML = `<div class="break-box"><h2>Descanso</h2><p>${ideas.map(esc).join('<br>')}</p><p class="small">El temporizador ayuda a organizar el esfuerzo; el aprendizaje depende de comprender, recuperar, corregir y repasar.</p><button class="btn primary big" data-a="endBreak">Volver antes</button></div>`;
+    $('#breakOverlay').hidden = false;
+  }
+
+  // =====================================================================
+  // QUIZ (simulacro y preguntas de video)
+  // =====================================================================
+  let QZ = null;
+  routes.simulacro = () => {
+    const studied = Object.keys(S.started);
+    const sims = S.sessions.filter(x => x.kind === 'simulacro-escrito' || x.kind === 'simulacro-oral');
+    return `<h1>Simulacro</h1><p class="muted">Una prueba mezclada para ver qué afianzar. Los resultados se suman a cada tema.</p>
+<section class="card"><fieldset class="chips-fs"><legend>Modalidad</legend><label class="chip"><input type="radio" name="simMod" value="escrito" checked> Escrita</label><label class="chip"><input type="radio" name="simMod" value="oral" ${S.profile.modality === 'oral' ? 'checked' : ''}> Oral</label></fieldset>
+<fieldset class="chips-fs"><legend>Temas</legend><label class="chip"><input type="radio" name="simScope" value="studied" ${studied.length ? 'checked' : ''}> Trabajados (${studied.length})</label><label class="chip"><input type="radio" name="simScope" value="all" ${studied.length ? '' : 'checked'}> Todos</label></fieldset>
+<label>Cantidad de preguntas<select id="simN"><option>8</option><option selected>12</option><option>20</option></select></label>
+<button class="btn primary big" data-a="simStart">Empezar simulacro</button></section>
+${sims.length ? `<section class="card"><h2 class="h3">Anteriores</h2><ul class="list">${sims.slice(-5).reverse().map(x => `<li>${esc(L.fmtDay(L.ymd(new Date(x.start))))} · ${esc(x.kind.replace('simulacro-', ''))} · ${x.pct != null ? x.pct + ' %' : ''}</li>`).join('')}</ul></section>` : ''}
+<p class="small muted">Oral: respondé en voz alta y evaluate con la rúbrica. Grabarte es opcional y el audio no se guarda.</p>`;
+  };
+  function startQuiz(qs, kind, title) { QZ = { kind, title, qs: qs.map(q => q.id), qi: 0, ans: {}, startedAt: Date.now(), oral: kind === 'simulacro-oral' }; if (QZ.oral) qs.forEach(q => QZ.ans[q.id] = { oral: true }); go('#/quiz'); }
+  routes.quiz = () => {
+    if (!QZ) { setTimeout(() => go('#/hoy')); return ''; }
+    if (QZ.qi >= QZ.qs.length) return quizResults();
+    const q = L.qById(S, QZ.qs[QZ.qi]);
+    return `<div class="sess-head"><button class="btn link" data-a="quizExit">Salir</button><span class="small">${QZ.qi + 1} de ${QZ.qs.length}</span></div>
+<p class="eyebrow">${esc(QZ.title)} · ${esc(unit(q.unit).short)}</p><h1 class="sr">Pregunta ${QZ.qi + 1}</h1>${questionCard(q, 'quiz')}`;
+  };
+  function quizResults() {
+    if (!QZ.closed) {
+      const atts = S.attempts.filter(x => (QZ.attemptIds || []).includes(x.id));
+      const byU = {}; atts.forEach(x => (byU[x.unit] = byU[x.unit] || []).push(x));
+      QZ.byUnit = {};
+      for (const u in byU) { QZ.byUnit[u] = Math.round(100 * byU[u].reduce((s, x) => s + x.score, 0) / byU[u].length); if (QZ.kind.startsWith('simulacro') && byU[u].length >= 2) L.recordCheck(S, u, 'simulacro', byU[u]); }
+      const pct = atts.length ? Math.round(100 * atts.reduce((s, x) => s + x.score, 0) / atts.length) : null;
+      if (QZ.kind.startsWith('simulacro')) S.sessions.push({ id: L.uid(), unit: null, kind: QZ.kind, start: QZ.startedAt, end: Date.now(), pct });
+      QZ.pct = pct; QZ.closed = true; save(); resched();
+    }
+    return `<h1>Resultado</h1><p class="lead">${QZ.pct != null ? QZ.pct + ' % según la corrección.' : ''}</p>
+<ul class="list">${Object.keys(QZ.byUnit).map(u => `<li>${esc(unit(u).short)}: ${QZ.byUnit[u]} % ${QZ.byUnit[u] < 70 ? '<span class="badge b-refuerzo">△ conviene repasar</span>' : ''}</li>`).join('')}</ul>
+<p class="small muted">Es una muestra de preguntas complementarias: no predice el resultado del examen.</p>
+<button class="btn primary big" data-a="quizDone">Volver</button>`;
+  }
+
+  // =====================================================================
+  // PROGRESO
+  // =====================================================================
+  routes.progreso = () => {
+    const units = C.units;
+    const covered = units.filter(u => S.started[u.id]).length;
+    const cons = units.filter(u => L.unitStatus(S, u.id).code === 'consolidado').length;
+    const refu = units.filter(u => L.unitStatus(S, u.id).code === 'refuerzo').length;
+    const errs = recurringErrors();
+    const opens = S.attempts.filter(x => x.open && x.counted).slice(-15).reverse();
+    return `<h1>Progreso</h1>
+<p class="small muted">Se muestran por separado lo que estudiaste y lo que demostraste recuperar. No hay un porcentaje de “preparación para aprobar”.</p>
+<section class="card"><h2 class="h3">Cobertura del programa</h2><p>${covered} de ${units.length} temas trabajados al menos una vez.</p><div class="bar"><span style="width:${100 * covered / units.length}%"></span></div></section>
+<section class="card"><h2 class="h3">Recuperación demostrada</h2><p>${cons} ${cons === 1 ? 'tema consolidado' : 'temas consolidados'} provisionalmente · ${refu} con refuerzo pendiente.</p><div class="bar alt"><span style="width:${100 * cons / units.length}%"></span></div>
+<p class="small muted">Regla operativa: ≥${S.settings.threshold} % en dos comprobaciones de días distintos, con una respuesta abierta o caso y sin errores críticos pendientes. No garantiza competencia ni aprobación.</p></section>
+<section class="card"><h2 class="h3">Por tema</h2>${units.map(u => { const p = L.performance(S, u.id), c = L.confidence(S, u.id), r = S.reviews[u.id], cal = L.calibration(S, u.id);
+      return `<div class="prow"><p><a href="#/tema/${u.id}"><strong>${esc(u.short)}</strong></a> ${statusBadge(u.id)}</p>
+<p class="small">Desempeño observado: ${p ? p.pct + ' %' : '—'} · Confianza percibida: ${c ? c.capable + '/5' : '—'}<br>Último repaso: ${r && r.last ? esc(L.fmtDay(r.last)) : '—'} · Próximo: ${r && r.next ? esc(L.fmtDay(r.next)) : '—'}</p>${cal ? `<p class="evidence small">${esc(cal.text)}</p>` : ''}</div>`; }).join('')}</section>
+<section class="card"><h2 class="h3">Errores recurrentes</h2>${errs.length ? `<ul class="list">${errs.map(e => `<li>${esc(unit(e.unit).short)}: ${esc(e.concept.replace(/-/g, ' '))} (${e.n} ${e.n === 1 ? 'vez' : 'veces'})${e.pending ? ' · vuelve ' + esc(L.fmtDay(e.pending)) : ''}</li>`).join('')}</ul>` : '<p class="muted small">Sin errores repetidos por ahora.</p>'}</section>
+<section class="card"><h2 class="h3">Revisar correcciones</h2><p class="small muted">Si te evaluaste mal una respuesta abierta, podés corregirla.</p>
+${opens.length ? opens.map(x => { const q = L.qById(S, x.qid); return q ? `<div class="qrow"><p class="small">${esc(q.prompt)}</p><label class="small">Puntaje <select data-a="fixScore" data-id="${x.id}">${[0, 0.25, 0.5, 0.75, 1].map(v => `<option value="${v}" ${Math.abs(x.score - v) < 0.13 ? 'selected' : ''}>${v * 100} %</option>`).join('')}</select></label>${q.critical ? `<label class="small"><input type="checkbox" data-a="fixCrit" data-id="${x.id}" ${x.critical ? 'checked' : ''}> Error de cuidado</label>` : ''}</div>` : ''; }).join('') : '<p class="muted small">Todavía no hay respuestas abiertas.</p>'}</section>
+<section class="card"><h2 class="h3">Cómo te sentiste</h2>${S.checkins.length ? `<ul class="list small">${S.checkins.slice(-7).reverse().map(c => `<li>${esc(L.fmtDay(c.date))}: energía ${c.energy || '—'} · concentración ${c.focus || '—'} · preocupación ${c.worry || '—'}</li>`).join('')}</ul>` : '<p class="muted small">Sin registros.</p>'}
+<button class="btn" data-a="delCheckins">Borrar registros de sensaciones</button></section>`;
+  };
+  function recurringErrors() {
+    const m = {};
+    S.attempts.filter(x => x.counted && (x.score < 0.7 || x.critical)).forEach(x => { const q = L.qById(S, x.qid); if (!q) return; const k = q.concept; m[k] = m[k] || { concept: k, unit: q.unit, n: 0 }; m[k].n++; });
+    S.retry.filter(r => !r.resolved).forEach(r => { if (m[r.concept]) m[r.concept].pending = r.notBefore; });
+    return Object.values(m).filter(e => e.n >= 2 || e.pending).sort((a, b) => b.n - a.n);
+  }
+
+  // =====================================================================
+  // AJUSTES
+  // =====================================================================
+  routes.ajustes = sub => {
+    if (sub === 'notif') return notifScreen();
+    if (sub === 'ciencia') return scienceScreen();
+    if (sub === 'plan') return planScreen();
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    return `<h1>Ajustes</h1>
+<section class="card"><h2 class="h3">Perfil</h2>
+<label>Nombre preferido<input data-bind="profile.name" value="${esc(S.profile.name)}"></label>
+<label>Conocimientos previos<input data-bind="profile.prior" value="${esc(S.profile.prior)}" placeholder="Ej.: cursé fisiología, me cuesta respiratorio"></label>
+<label>Modalidad del examen<select data-bind="profile.modality">${['desconocido', 'oral', 'escrito', 'práctico'].map(o => `<option ${S.profile.modality === o ? 'selected' : ''}>${o}</option>`).join('')}</select></label></section>
+<section class="card"><h2 class="h3">Fechas y plan</h2>
+<label>Inicio<input type="date" data-bind="dates.start" value="${S.dates.start}"></label>
+<label>Examen<input type="date" data-bind="dates.exam" value="${S.dates.exam}"></label>
+<p class="small muted">Zona horaria del dispositivo: ${esc(tz)}${tz !== 'America/Argentina/Buenos_Aires' && tz !== 'America/Buenos_Aires' ? ' · distinta de America/Argentina/Buenos_Aires: revisá la hora del teléfono.' : ''}</p>
+<a class="btn" href="#/ajustes/plan">Ver y editar plan · disponibilidad</a></section>
+<section class="card"><h2 class="h3">Foco y descansos</h2>
+<label>Bloque de foco<select data-bind="settings.focusMin" data-num="1">${[15, 25, 40].map(v => `<option value="${v}" ${S.settings.focusMin === v ? 'selected' : ''}>${v} min</option>`).join('')}</select></label>
+<label>Descanso<select data-bind="settings.breakMin" data-num="1">${[5, 10].map(v => `<option value="${v}" ${S.settings.breakMin === v ? 'selected' : ''}>${v} min</option>`).join('')}</select></label>
+<label class="inline"><input type="checkbox" data-bind="settings.askFeelings" ${S.settings.askFeelings ? 'checked' : ''}> Preguntar cómo me siento antes de cada sesión</label>
+<p class="small muted">La app silencia sus propios recordatorios durante el foco. No puede bloquear otras aplicaciones.</p></section>
+<section class="card"><h2 class="h3">Repasos y consolidación</h2>
+<label>Intervalos (días, separados por coma)<input data-bind="settings.intervals" data-list="1" value="${S.settings.intervals.join(', ')}" inputmode="numeric"></label>
+<label>Umbral de consolidación provisional (%)<input type="number" min="50" max="100" data-bind="settings.threshold" data-num="1" value="${S.settings.threshold}"></label>
+<p class="small muted">Reglas iniciales de diseño, editables. No son fórmulas óptimas ni garantías.</p></section>
+<section class="card"><h2 class="h3">Recordatorios</h2><p class="small">${S.settings.notif.enabled ? 'Activados' : 'Desactivados'} · ${P.N.isNative() ? 'notificaciones del sistema (Android)' : 'versión web: solo con la página abierta'}</p><a class="btn" href="#/ajustes/notif">Configurar recordatorios</a></section>
+<section class="card"><h2 class="h3">Privacidad y datos</h2>
+<p class="small">Todo se guarda solo en este dispositivo. No hay envío a servicios de IA: la corrección abierta es autoevaluación guiada.</p>
+<div class="row wrap"><button class="btn" data-a="export">Exportar copia</button><label class="btn file">Importar copia<input type="file" accept="application/json,.json" data-a="import" hidden></label><button class="btn" data-a="importPaste">Importar pegando texto</button></div>
+<div class="row wrap"><button class="btn" data-a="delCheckins">Borrar sensaciones</button><button class="btn danger" data-a="wipe">Borrar todos los datos</button></div></section>
+<section class="card"><h2 class="h3">Contenido y validación</h2>
+<p class="small">${levelBadge('transcripcion')} Programa: transcripción provisional.<br>${levelBadge('complementario')} Preguntas: ${C.questions.length} complementarias, escritas para la app.<br>${levelBadge('pendiente')} Hoja faltante y resto del bloque digestivo.<br>Videos: preseleccionados, sin verificación integral.<br>Esquemas: propios, pendientes de revisión experta.</p>
+<a class="btn" href="#/ajustes/ciencia">Base científica y decisiones de diseño</a></section>
+<p class="small muted center">Paso a Paso · Enfermería · v1.0</p>`;
+  };
+
+  function planScreen() {
+    const t = L.today(), cap = L.capacityReport(S);
+    return `<p><a href="#/ajustes">← Ajustes</a></p><h1>Plan y disponibilidad</h1>
+<label>Horas efectivas por día (predeterminado)<input type="number" min="0" max="14" step="0.5" data-bind="availability.defaultHours" data-num="1" value="${S.availability.defaultHours}"></label>
+<p class="${cap.ok ? 'small muted' : 'notice'}">Necesario estimado: ~${hoursText(cap.need)} · disponible: ~${hoursText(cap.have)}. ${cap.ok ? 'Alcanza con margen razonable.' : 'No alcanza para toda la cobertura prevista. Opciones: subir horas en días puntuales, usar versiones mínimas en temas que ya conocés, o priorizar temas con más peso en el examen.'}</p>
+<p class="small muted">Las duraciones son estimaciones de diseño para repartir la carga, no tiempos reales.</p>
+<button class="btn" data-a="recalc">Recalcular desde ${esc(L.fmtDay(t > S.dates.start ? t : S.dates.start))}</button>
+${S.plan.map(p => { const over = L.minutesPlanned(S, p.date) > L.hoursFor(S, p.date) * 60; return `<section class="card ${p.date === t ? 'today' : ''} ${p.date < t ? 'past' : ''}"><h2 class="h3">${esc(L.fmtDate(p.date, { weekday: 'long', day: 'numeric', month: 'numeric' }))}</h2>
+<p class="small">${esc(kindLabel(p.kind))}</p>
+<ul class="list">${p.units.map(u => `<li>${esc(unit(u).short)} ${statusBadge(u)} <select aria-label="Mover ${esc(unit(u).short)}" data-a="moveTo" data-u="${u}" data-from="${p.date}"><option value="">Mover a…</option>${S.plan.filter(x => x.date >= t && x.date !== p.date).map(x => `<option value="${x.date}">${esc(L.fmtDate(x.date))}</option>`).join('')}</select></li>`).join('')}</ul>
+<label class="inline small">Horas este día <input type="number" min="0" max="14" step="0.5" data-a="dayHours" data-d="${p.date}" value="${L.hoursFor(S, p.date)}" style="width:5em"></label>
+${over ? '<p class="small notice">Este día supera tu disponibilidad.</p>' : ''}</section>`; }).join('')}`;
+  }
+
+  function notifScreen() {
+    const n = S.settings.notif, native = P.N.isNative();
+    const dn = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+    return `<p><a href="#/ajustes">← Ajustes</a></p><h1>Recordatorios</h1>
+${native ? '' : `<p class="notice">Estás en la versión web. Desde acá solo hay avisos mientras la página está abierta. Las notificaciones con la app cerrada funcionan en la app de Android (notificaciones locales programadas). No se implementó Web Push porque requiere un servidor propio.</p>`}
+<section class="card" id="nstatus" aria-live="polite"><p class="muted">Consultando estado…</p></section>
+<section class="card"><label class="inline"><input type="checkbox" id="nEnabled" ${n.enabled ? 'checked' : ''}> Activar recordatorios</label>
+<p class="small muted">Al activarlos se pide el permiso del sistema.</p>
+<label>Máximo por día<select id="nMax">${[1, 2, 3, 4].map(v => `<option ${n.max === v ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+<label>Primer horario (inicio de sesión)<input type="time" id="nT0" value="${n.times[0] || ''}"></label>
+<label>Segundo horario (repasos pendientes)<input type="time" id="nT1" value="${n.times[1] || ''}"></label>
+<fieldset class="chips-fs"><legend>Días</legend>${dn.map((d, i) => `<label class="chip"><input type="checkbox" name="nDay" value="${i}" ${n.days.includes(i) ? 'checked' : ''}> ${d}</label>`).join('')}</fieldset>
+<label>Sin alertas desde<input type="time" id="nQF" value="${n.quietFrom}"></label><label>hasta<input type="time" id="nQT" value="${n.quietTo}"></label>
+<div class="row wrap"><button class="btn primary" data-a="nSave">Guardar y reprogramar</button><button class="btn" data-a="nTest">Probar notificación</button>${native ? '<button class="btn" data-a="nExact">Alarmas exactas</button>' : ''}</div></section>
+<section class="card"><h2 class="h3">Cómo comprobar que funcionan con la app cerrada</h2><ol class="small"><li>Tocá “Probar notificación”.</li><li>Cerrá la app deslizándola fuera de recientes (no la fuerces a detenerse desde Ajustes de Android).</li><li>A los 15 s debería aparecer con los botones Empezar / Posponer / Descartar.</li><li>Si no llega: revisá el permiso, el ahorro de batería de la app (“Sin restricciones”) y las alarmas exactas.</li></ol>
+<p class="small muted">Al cambiar fechas o el plan, los recordatorios viejos se cancelan y se programan los nuevos. “Posponer” abre la app un instante para reprogramar.</p></section>`;
+  }
+  async function fillNotifStatus() {
+    const box = $('#nstatus'); if (!box) return;
+    const st = await P.N.status();
+    const perm = { granted: 'Concedido ✓', denied: st.platform === 'android' ? 'Denegado ✕ (activalo en Ajustes de Android › Apps › Paso a Paso › Notificaciones)' : 'Denegado o no disponible en este navegador', prompt: 'Sin pedir todavía', 'prompt-with-rationale': 'Sin pedir todavía', 'no-soportado': 'No soportado' }[st.permission] || st.permission;
+    const upcoming = (st.pending || []).filter(p => p.schedule && p.schedule.at).sort((a, b) => new Date(a.schedule.at) - new Date(b.schedule.at)).slice(0, 5);
+    box.innerHTML = `<h2 class="h3">Estado real</h2><dl class="kv"><dt>Plataforma</dt><dd>${st.platform === 'android' ? 'App Android' : 'Navegador'}</dd><dt>Permiso</dt><dd>${esc(perm)}</dd>
+${st.exact ? `<dt>Alarmas exactas</dt><dd>${st.exact === 'granted' ? 'Permitidas ✓' : 'No permitidas: pueden llegar con algunos minutos de demora'}</dd>` : ''}
+<dt>Programados</dt><dd>${(st.pending || []).length}</dd></dl>
+${upcoming.length ? `<ul class="list small">${upcoming.map(p => `<li>${esc(new Date(p.schedule.at).toLocaleString('es-AR', { weekday: 'short', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }))} · ${esc(p.title)}</li>`).join('')}</ul>` : ''}`;
+  }
+  routes.ajustes_after = sub => { if (sub === 'notif') fillNotifStatus(); };
+
+  function scienceScreen() {
+    return `<p><a href="#/ajustes">← Ajustes</a></p><h1>Base científica</h1>
+<p>La app se apoya en estrategias con evidencia general (recuperar de memoria, espaciar repasos, alternar temas parecidos). <strong>Ningún estudio demuestra la eficacia de esta app en particular.</strong></p>
+${C.science.map(s => `<section class="card"><h2 class="h3">${esc(s.claim)}</h2><p class="small"><span class="badge">${esc(s.status)}</span></p><p class="small">${esc(s.cite)}</p><p>${esc(s.says)}</p><p class="small muted"><strong>Límites:</strong> ${esc(s.limits)}</p><a class="small" href="${esc(s.url)}" target="_blank" rel="noopener">Abrir fuente</a></section>`).join('')}
+<section class="card"><h2 class="h3">Decisiones de diseño (no son evidencia)</h2><ul class="list">${C.designDecisions.map(d => `<li>${esc(d)}</li>`).join('')}</ul></section>`;
+  }
+
+  // =====================================================================
+  // ACCIONES
+  // =====================================================================
+  const A = {};
+  A.modalClose = closeModal;
+  A.startTask = () => {
+    const t = L.nextTask(S);
+    if (t.type === 'resume') return go('#/sesion');
+    if (t.type === 'simulacro') return go('#/simulacro');
+    if (t.type === 'review') return startSession(t.unit, 'review');
+    if (t.type === 'study' || t.type === 'missed') return startSession(t.unit, t.mini ? 'mini' : 'study');
+    if (t.type === 'light' || t.type === 'free') { const due = L.dueReviews(S); const pool = (due.length ? due : Object.keys(S.started)); if (pool.length) return startSession(pool[0], 'review'); return go('#/temas'); }
+  };
+  A.startMini = el => startSession(el.dataset.u, 'mini');
+  A.startStudy = el => startSession(el.dataset.u, 'study');
+  A.startReview = el => startSession(el.dataset.u, 'review');
+  A.move = el => { const d = L.movePending(S, el.dataset.u, el.dataset.how); save(); resched(); toast('Movido a ' + L.fmtDay(d) + '.'); render(); };
+  A.welcomeSave = () => { S.profile.name = $('#wName').value.trim(); S.profile.prior = $('#wPrior').value; S.profile.modality = $('#wMod').value; const h = parseFloat($('#wHours').value); if (h > 0) S.availability.defaultHours = h; S.profile.onboarded = true; save(); resched(); render(); };
+  A.welcomeSkip = () => { S.profile.onboarded = true; save(); render(); };
+
+  // sesión
+  A.stepNext = () => { const a = S.active; if (a.step < a.steps.length - 1) { a.step++; a.qi = 0; save(); render(); } };
+  A.sessExit = () => { save(); toast('Sesión guardada. La retomás desde Hoy.'); go('#/hoy'); };
+  A.checkinSkip = () => A.stepNext();
+  A.checkinSave = () => {
+    const v = k => { const r = document.querySelector(`input[name=${k}]:checked`); return r ? +r.value : null; };
+    const c = { ts: Date.now(), date: L.today(), energy: v('energy'), focus: v('focus'), worry: v('worry') };
+    if (c.energy || c.focus || c.worry) S.checkins.push(c);
+    S.active.checkin = c; save();
+    if (c.energy && c.energy <= 2 && S.active.kind === 'study') {
+      modal(`<p>Con poca energía, una sesión mínima de 10 minutos también suma.</p><div class="row"><button class="btn" id="keep">Seguir con la sesión completa</button><button class="btn primary" id="mini">Hacer 10 minutos</button></div>`);
+      $('#keep').onclick = () => { closeModal(); A.stepNext(); };
+      $('#mini').onclick = () => { closeModal(); const u = S.active.unit; S.active = null; startSession(u, 'mini'); };
+      return;
+    }
+    A.stepNext();
+  };
+  A.explainDone = el => { const tx = $('#explainTxt'); S.active.explain = tx ? tx.value : ''; S.active.explainOral = !!el.dataset.oral; S.active.explainDone = true; save(); render(); };
+  A.explainHit = el => { const a = S.active, i = +el.dataset.i; a.explainHits = el.checked ? a.explainHits.concat(i) : a.explainHits.filter(x => x !== i); save(); };
+
+  const ctxState = ctx => ctx === 'quiz' ? QZ : S.active;
+  A.mcPick = el => {
+    const q = L.qById(S, el.dataset.q), ctx = el.dataset.ctx, a = ctxState(ctx);
+    const st = a.ans[q.id] = a.ans[q.id] || {};
+    st.choice = +el.dataset.i; st.done = true; st.score = st.choice === q.answer ? 1 : 0; st.critical = !!(q.critical && st.score === 0);
+    const att = recordAttempt(q, st, ctx); a.attemptIds = (a.attemptIds || []).concat(att.id);
+    save(); rerenderStep(ctx);
+  };
+  A.hint = el => { const a = ctxState(el.dataset.ctx); const st = a.ans[el.dataset.q] = a.ans[el.dataset.q] || {}; keepText(el.dataset.q, st); st.hintShown = true; save(); rerenderStep(el.dataset.ctx); };
+  A.toggleOral = el => { const a = ctxState(el.dataset.ctx); const st = a.ans[el.dataset.q] = a.ans[el.dataset.q] || {}; keepText(el.dataset.q, st); st.oral = !st.oral; save(); rerenderStep(el.dataset.ctx); };
+  function keepText(qid, st) { const t = $('#ans-' + CSS.escape(qid)); if (t) st.text = t.value; }
+  A.reveal = el => {
+    const a = ctxState(el.dataset.ctx); const st = a.ans[el.dataset.q] = a.ans[el.dataset.q] || {};
+    keepText(el.dataset.q, st);
+    if (!el.dataset.nose && !st.oral && !(st.text || '').trim()) { toast('Escribí algo, respondé en voz alta o tocá “No sé”.'); return; }
+    st.revealed = true; st.nose = !!el.dataset.nose; save(); rerenderStep(el.dataset.ctx);
+  };
+  A.grade = el => {
+    const q = L.qById(S, el.dataset.q), ctx = el.dataset.ctx, a = ctxState(ctx), st = a.ans[q.id];
+    if (st.nose) { st.score = 0; st.critical = false; }
+    else {
+      const met = document.querySelectorAll('input[name=crit]:checked').length;
+      st.score = Math.round(100 * met / q.criteria.length) / 100;
+      st.critical = document.querySelectorAll('input[name=pit]:checked').length > 0;
+    }
+    if (st.hintShown && st.score > 0.8) st.score = 0.8; // con pista no cuenta como dominio pleno
+    st.done = true;
+    const att = recordAttempt(q, st, ctx); a.attemptIds = (a.attemptIds || []).concat(att.id);
+    save(); rerenderStep(ctx);
+  };
+  A.qNext = el => {
+    const ctx = el.dataset.ctx;
+    if (ctx === 'quiz') { QZ.qi++; return render(); }
+    const a = S.active, step = a.steps[a.step];
+    if (step === 'diagnostico' && a.qi < a.diag.length - 1) { a.qi++; save(); return render(); }
+    if (step === 'practica' && a.qi < a.prac.length - 1) { a.qi++; save(); return render(); }
+    A.stepNext();
+  };
+  function rerenderStep(ctx) { if (ctx === 'quiz') return render(); const a = S.active; $('#stepbody').innerHTML = stepBody(a.steps[a.step], a, unit(a.unit)); const f = $('#stepbody .fb, #stepbody .expected'); if (f) f.scrollIntoView({ block: 'nearest' }); }
+  A.sessFinish = () => {
+    const a = S.active;
+    const cap = document.querySelector('input[name=capable]:checked'), hard = document.querySelector('input[name=hardest]:checked');
+    if (cap || hard) S.selfAssess.push({ date: L.today(), unit: a.unit, capable: cap ? +cap.value : null, hardest: hard ? hard.value : null });
+    S.active = null; S.muteUntil = null; save(); resched();
+    $('#timeBanner').hidden = true; $('#breakOverlay').hidden = true;
+    toast('Sesión terminada. Retomemos con una tarea pequeña cuando quieras.');
+    go('#/hoy');
+  };
+  A.extend = () => { const a = S.active; a.timer.endsAt = Date.now() + 5 * 60000; a.timer.notified = false; S.muteUntil = a.timer.endsAt; $('#timeBanner').hidden = true; save(); resched(); };
+  A.takeBreak = () => startBreak();
+  A.endBreak = () => { $('#breakOverlay').hidden = true; startFocus(S.settings.focusMin); };
+
+  // grabación opcional
+  let rec = null, recChunks = [];
+  A.recStart = async el => {
+    const box = el.closest('.oral'); if (!box.querySelector('#recConsent').checked) { toast('Primero marcá el consentimiento para grabar.'); return; }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      rec = new MediaRecorder(stream); recChunks = [];
+      rec.ondataavailable = e => recChunks.push(e.data);
+      rec.onstop = () => { stream.getTracks().forEach(t => t.stop()); const au = box.querySelector('#recAudio'); if (au.src) URL.revokeObjectURL(au.src); au.src = URL.createObjectURL(new Blob(recChunks)); au.hidden = false; };
+      rec.start(); el.disabled = true; box.querySelector('[data-a=recStop]').disabled = false;
+    } catch (e) { toast('No se pudo acceder al micrófono. Podés explicarlo en voz alta igual.'); }
+  };
+  A.recStop = el => { if (rec && rec.state !== 'inactive') rec.stop(); el.disabled = true; el.closest('.oral').querySelector('[data-a=recStart]').disabled = false; };
+
+  // videos
+  A.playVideo = el => { const id = el.dataset.id; const box = document.getElementById('pl-' + id); if (!navigator.onLine) { toast('Sin conexión: YouTube requiere internet.'); return; } box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="Video de YouTube" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe><p class="small muted">Si no se reproduce acá, usá “Abrir en YouTube”.</p>`; };
+  A.extVideo = () => { save(); /* el enlace abre afuera; la sesión queda guardada en este paso */ return 'default'; };
+  A.videoOk = el => { S.videos[el.dataset.id] = Object.assign(S.videos[el.dataset.id] || {}, { status: 'verificado', checkedAt: Date.now() }); save(); toast('Marcado como verificado por vos.'); render(); };
+  A.videoBroken = el => { S.videos[el.dataset.id] = Object.assign(S.videos[el.dataset.id] || {}, { status: 'roto', checkedAt: Date.now() }); save(); toast('Informado. Queda marcado como enlace roto.'); render(); };
+  A.checkVideo = async el => {
+    const id = el.dataset.id;
+    try {
+      const r = await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id));
+      if (r.status === 404 || r.status === 401 || r.status === 400) { S.videos[id] = Object.assign(S.videos[id] || {}, { status: 'roto', checkedAt: Date.now() }); save(); toast('YouTube no encuentra el video o no permite verlo.'); return render(); }
+      const j = await r.json();
+      S.videos[id] = Object.assign(S.videos[id] || {}, { title: j.title, author: j.author_name, onlineAt: Date.now() }); save();
+      toast('Disponible. Revisá que título y autor coincidan.'); render();
+    } catch (e) { toast('No se pudo comprobar automáticamente (sin conexión o bloqueado). Abrilo en YouTube para verificar.'); }
+  };
+  A.videoQuiz = el => { const qs = L.pickQuestions(S, el.dataset.u, 3); if (!qs.length) return toast('No hay preguntas para este tema.'); startQuiz(qs, 'video', 'Después del video'); };
+
+  // diagramas
+  A.dgHide = el => {
+    const fig = el.closest('.diagram'), key = fig.dataset.dg, d = C.diagrams[key];
+    fig.classList.add('hidden-labels');
+    const box = fig.querySelector('.dgquiz'); box.hidden = false;
+    box.innerHTML = `<p class="small">¿Qué estructura o proceso indica cada número?</p>${d.labels.map((l, i) => `<label>${i + 1}<input data-n="${i}" autocomplete="off"></label>`).join('')}<button class="btn primary" data-a="dgCheck">Corregir</button>`;
+  };
+  A.dgCheck = el => {
+    const fig = el.closest('.diagram'), key = fig.dataset.dg, d = C.diagrams[key], box = fig.querySelector('.dgquiz');
+    const answers = [...box.querySelectorAll('input[data-n]')].map(i => i.value);
+    fig.classList.remove('hidden-labels');
+    box.innerHTML = `<ul class="checklist">${d.labels.map((l, i) => `<li><label><input type="checkbox" name="dgok" value="${i}"> ${i + 1}. ${esc(l)}<br><span class="small muted">Tu respuesta: ${esc(answers[i] || '—')}</span></label></li>`).join('')}</ul><p class="small">Marcá las que respondiste bien.</p><button class="btn" data-a="dgSave" data-dg="${key}">Guardar</button>`;
+  };
+  A.dgSave = el => {
+    const key = el.dataset.dg, d = C.diagrams[key]; const ok = document.querySelectorAll('input[name=dgok]:checked').length;
+    S.imageChecks = (S.imageChecks || []).concat({ date: L.today(), diagram: key, unit: d.unit, ok, total: d.labels.length }); save();
+    el.closest('.dgquiz').innerHTML = `<p class="evidence">${ok} de ${d.labels.length} rótulos. ${ok < d.labels.length ? 'Lo que faltó conviene mirarlo de nuevo en el apunte.' : 'Bien.'}</p>`;
+  };
+
+  // material
+  A.upload = async el => {
+    const files = [...el.files]; const uid = el.dataset.u;
+    for (const f of files) {
+      const kind = f.type.startsWith('image/') ? 'foto' : f.type === 'application/pdf' ? 'pdf' : 'texto';
+      const src = { id: L.uid(), kind, name: f.name, units: [uid], createdAt: Date.now(), text: '', textStatus: 'sin_texto', origin: 'apunte' };
+      if (kind === 'texto') { src.text = await f.text(); src.textStatus = 'dudosa'; }
+      else { try { src.fileKey = 'f_' + src.id; await P.S.putFile(src.fileKey, f); } catch (e) { toast('No se pudo guardar el archivo en este dispositivo.'); continue; } }
+      S.sources.push(src);
+    }
+    save(); toast(files.length + ' archivo(s) guardado(s) en el dispositivo.'); render();
+  };
+  A.newNote = el => { const src = { id: L.uid(), kind: 'apunte', name: 'Apunte ' + L.fmtDate(L.today()), units: [el.dataset.u], createdAt: Date.now(), text: '', textStatus: 'dudosa', origin: 'apunte' }; S.sources.push(src); save(); editSource(src.id); };
+  A.editSource = el => editSource(el.dataset.id);
+  function editSource(id) {
+    const src = S.sources.find(x => x.id === id);
+    modal(`<h2 class="h3">${esc(src.name)}</h2>
+${src.fileKey && src.kind !== 'texto' ? `<button class="btn" id="ocrBtn">Extraer texto automáticamente</button><p class="small muted" id="ocrMsg">Usa reconocimiento de texto en el dispositivo; la primera vez descarga el motor (requiere internet). Revisá siempre el resultado.</p>` : ''}
+<label>Texto<textarea id="srcText" rows="10">${esc(src.text)}</textarea></label>
+<label>Estado<select id="srcStatus"><option value="dudosa" ${src.textStatus !== 'confirmada' ? 'selected' : ''}>Transcripción dudosa</option><option value="confirmada" ${src.textStatus === 'confirmada' ? 'selected' : ''}>Confirmado: coincide con el apunte</option></select></label>
+<fieldset class="chips-fs"><legend>Temas relacionados</legend>${C.units.map(u => `<label class="chip"><input type="checkbox" name="srcU" value="${u.id}" ${src.units.includes(u.id) ? 'checked' : ''}> ${esc(u.short)}</label>`).join('')}</fieldset>
+<div class="row"><button class="btn" data-a="modalClose">Cancelar</button><button class="btn primary" id="srcSave">Guardar</button></div>`);
+    $('#srcSave').onclick = () => { src.text = $('#srcText').value; src.textStatus = src.text.trim() ? $('#srcStatus').value : 'sin_texto'; const us = [...document.querySelectorAll('input[name=srcU]:checked')].map(i => i.value); if (us.length) src.units = us; save(); closeModal(); render(); };
+    const ob = $('#ocrBtn'); if (ob) ob.onclick = () => runOCR(src);
+  }
+  async function runOCR(src) {
+    const msg = $('#ocrMsg'); msg.textContent = 'Procesando… puede tardar un poco.';
+    try {
+      const blob = await P.S.getFile(src.fileKey);
+      let text = '';
+      if (src.kind === 'pdf') {
+        const pdfjs = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');
+        pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+        const doc = await pdfjs.getDocument({ data: await blob.arrayBuffer() }).promise;
+        for (let i = 1; i <= doc.numPages; i++) { const pg = await doc.getPage(i); const c = await pg.getTextContent(); text += c.items.map(it => it.str).join(' ') + '\n\n'; }
+        if (!text.trim()) text = '[El PDF no tiene texto seleccionable: parece escaneado. Sacale fotos a las páginas y usá la extracción de fotos, o transcribilo.]';
+      } else {
+        if (!window.Tesseract) await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+        const r = await window.Tesseract.recognize(blob, 'spa', { logger: m => { if (m.status && msg) msg.textContent = m.status + (m.progress ? ' ' + Math.round(m.progress * 100) + ' %' : ''); } });
+        text = r.data.text;
+      }
+      $('#srcText').value = text; $('#srcStatus').value = 'dudosa';
+      msg.textContent = 'Listo. Corregí el texto antes de guardarlo; queda como transcripción dudosa hasta que lo confirmes.';
+    } catch (e) { msg.textContent = 'No se pudo extraer el texto (sin conexión o motor bloqueado). Podés transcribirlo a mano.'; }
+  }
+  function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+  A.openFile = async el => {
+    const src = S.sources.find(x => x.id === el.dataset.id); const blob = await P.S.getFile(src.fileKey); if (!blob) return toast('Archivo no encontrado.');
+    const url = URL.createObjectURL(blob);
+    if (src.kind === 'foto') modal(`<img src="${url}" alt="${esc(src.name)}" class="full"><button class="btn" data-a="modalClose">Cerrar</button>`);
+    else modal(`<p>${esc(src.name)}</p><iframe src="${url}" class="pdf" title="${esc(src.name)}"></iframe><p class="small muted">Si no se ve, exportá tu copia o abrilo desde la galería del teléfono.</p><button class="btn" data-a="modalClose">Cerrar</button>`);
+  };
+  A.delSource = el => confirmBox('¿Quitar este material del dispositivo?', 'Quitar', async () => { const i = S.sources.findIndex(x => x.id === el.dataset.id); const src = S.sources[i]; if (src.fileKey) await P.S.delFile(src.fileKey); S.sources.splice(i, 1); save(); render(); });
+  async function loadThumbs() { for (const img of document.querySelectorAll('img.thumb[data-file]')) { const b = await P.S.getFile(img.dataset.file); if (b) img.src = URL.createObjectURL(b); } }
+  routes.tema_after = () => loadThumbs();
+
+  A.editFicha = el => {
+    const uid = el.dataset.u, dis = el.dataset.d, sec = C.diseaseSections[+el.dataset.i];
+    S.fichas[uid] = S.fichas[uid] || {}; S.fichas[uid][dis] = S.fichas[uid][dis] || {};
+    const e = S.fichas[uid][dis][sec] || {};
+    modal(`<h2 class="h3">${esc(dis)} · ${esc(sec)}</h2><textarea id="fText" rows="7">${esc(e.text || '')}</textarea>
+<label>Origen<select id="fStatus"><option value="confirmado" ${e.status === 'confirmado' ? 'selected' : ''}>De mi apunte de cátedra (confirmado)</option><option value="dudosa" ${!e.status || e.status === 'dudosa' ? 'selected' : ''}>Transcripción dudosa</option><option value="complementario" ${e.status === 'complementario' ? 'selected' : ''}>Complementario (otra fuente)</option></select></label>
+<div class="row"><button class="btn" data-a="modalClose">Cancelar</button><button class="btn primary" id="fSave">Guardar</button></div>`);
+    $('#fSave').onclick = () => { S.fichas[uid][dis][sec] = { text: $('#fText').value.trim(), status: $('#fStatus').value, at: Date.now() }; save(); closeModal(); render(); };
+  };
+  A.qflag = el => { const cur = S.qFlags[el.dataset.q]; S.qFlags[el.dataset.q] = cur === el.dataset.v ? undefined : el.dataset.v; if (!S.qFlags[el.dataset.q]) delete S.qFlags[el.dataset.q]; save(); render(); };
+  A.qunhide = el => { Object.keys(S.qFlags).forEach(k => { if (S.qFlags[k] === 'no-coincide' && (L.qById(S, k) || {}).unit === el.dataset.u) delete S.qFlags[k]; }); save(); render(); };
+  A.addQuestion = el => {
+    modal(`<h2 class="h3">Nueva pregunta desde tu apunte</h2><label>Pregunta<textarea id="nqP" rows="3"></textarea></label><label>Respuesta esperada<textarea id="nqE" rows="4"></textarea></label>
+<label>Criterios (uno por línea)<textarea id="nqC" rows="3"></textarea></label><label>Fuente (apunte, página)<input id="nqR"></label>
+<div class="row"><button class="btn" data-a="modalClose">Cancelar</button><button class="btn primary" id="nqS">Guardar</button></div>`);
+    $('#nqS').onclick = () => {
+      const p = $('#nqP').value.trim(), e = $('#nqE').value.trim(); if (!p || !e) return toast('Completá pregunta y respuesta.');
+      const crit = $('#nqC').value.split('\n').map(x => x.trim()).filter(Boolean);
+      S.userQuestions.push({ id: 'u' + L.uid(), unit: el.dataset.u, concept: 'propia-' + L.uid().slice(0, 5), type: 'short', prompt: p, expected: e, criteria: crit.length ? crit : ['Coincide con la respuesta esperada'], explanation: 'Pregunta creada desde tu apunte.', ref: $('#nqR').value.trim() || 'Apunte propio', level: 'confirmado' });
+      save(); closeModal(); render();
+    };
+  };
+
+  // simulacro
+  A.simStart = () => {
+    const mod = document.querySelector('input[name=simMod]:checked').value, scope = document.querySelector('input[name=simScope]:checked').value, n = +$('#simN').value;
+    const units = scope === 'studied' && Object.keys(S.started).length ? Object.keys(S.started) : C.units.map(u => u.id);
+    const per = Math.max(1, Math.ceil(n / units.length));
+    let qs = [];
+    units.forEach(u => { qs = qs.concat(L.pickQuestions(S, u, per, { needOpen: mod === 'oral' || per >= 2 })); });
+    if (mod === 'oral') qs = qs.filter(L.isOpen).concat(qs.filter(q => !L.isOpen(q)));
+    qs = shuffle(qs).slice(0, n);
+    if (!qs.length) return toast('No hay preguntas disponibles.');
+    startQuiz(qs, 'simulacro-' + mod, mod === 'oral' ? 'Simulacro oral' : 'Simulacro escrito');
+  };
+  A.quizExit = () => confirmBox('¿Salir? Lo respondido queda registrado.', 'Salir', () => { QZ.qi = QZ.qs.length; render(); });
+  A.quizDone = () => { const k = QZ && QZ.kind; QZ = null; go(k === 'video' ? '#/temas' : '#/progreso'); };
+
+  // progreso
+  A.fixScore = el => { const x = S.attempts.find(a => a.id === el.dataset.id); x.score = +el.value; x.corrected = true; recomputeChecks(); save(); toast('Corrección actualizada.'); };
+  A.fixCrit = el => { const x = S.attempts.find(a => a.id === el.dataset.id); x.critical = el.checked; recomputeChecks(); save(); render(); };
+  function recomputeChecks() { S.checks.forEach(c => { const atts = S.attempts.filter(a => a.checkId === c.id); if (atts.length) { c.pct = atts.reduce((s, a) => s + a.score, 0) / atts.length; c.hasOpen = atts.some(a => a.open && a.score >= 0.7); c.critical = atts.filter(a => a.critical).map(a => (L.qById(S, a.qid) || {}).concept); } }); }
+  A.delCheckins = () => confirmBox('¿Borrar todos los registros de cómo te sentiste?', 'Borrar', () => { S.checkins = []; save(); render(); toast('Registros borrados.'); });
+
+  // ajustes
+  A.recalc = () => { const r = L.recalcPlan(S); save(); resched(); toast(r.ok ? 'Plan recalculado.' : 'Plan recalculado: la disponibilidad no alcanza para todo. Revisá las opciones.', 5000); render(); };
+  A.moveTo = el => { if (!el.value) return; const from = L.planDay(S, el.dataset.from); from.units = from.units.filter(u => u !== el.dataset.u); const to = L.planDay(S, el.value); if (!to.units.includes(el.dataset.u)) to.units.push(el.dataset.u); save(); resched(); render(); };
+  A.dayHours = el => { S.availability.byDate[el.dataset.d] = Math.max(0, parseFloat(el.value) || 0); save(); render(); };
+  A.export = async () => {
+    const data = await P.S.exportData(true);
+    const json = JSON.stringify(data); const name = 'pasoapaso-copia-' + L.today() + '.json';
+    const cap = window.Capacitor;
+    if (P.N.isNative() && cap.Plugins.Filesystem && cap.Plugins.Share) {
+      try {
+        const r = await cap.Plugins.Filesystem.writeFile({ path: name, data: json, directory: 'CACHE', encoding: 'utf8' });
+        await cap.Plugins.Share.share({ title: 'Copia de Paso a Paso', files: [r.uri] }); return;
+      } catch (e) { if (String(e).includes('cancel')) return; toast('No se pudo compartir la copia: ' + e.message); return; }
+    }
+    try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); } catch (e) {}
+    // Respaldo para entornos que bloquean descargas: copiar el texto
+    modal(`<h2 class="h3">Copia de tus datos</h2><p class="small">Si la descarga no empezó, copiá este texto y guardalo (por ejemplo, en una nota o un mail a vos).${Object.keys(data.files).length ? ' Incluye tus fotos y PDF, por eso es largo.' : ''}</p>
+<textarea id="expTxt" rows="6" readonly>${esc(json.length > 400000 ? JSON.stringify(Object.assign({}, data, { files: {} })) : json)}</textarea>
+${json.length > 400000 ? '<p class="small notice">Por tamaño, esta copia de texto no incluye fotos ni PDF.</p>' : ''}
+<div class="row"><button class="btn" data-a="modalClose">Cerrar</button><button class="btn primary" id="cpy">Copiar</button></div>`);
+    $('#cpy').onclick = async () => { try { await navigator.clipboard.writeText($('#expTxt').value); toast('Copiado.'); } catch (e) { $('#expTxt').select(); toast('Seleccioná el texto y copialo.'); } };
+  };
+  A.importPaste = () => {
+    modal(`<h2 class="h3">Importar desde texto</h2><textarea id="impTxt" rows="6" placeholder="Pegá acá la copia"></textarea><p class="small">Reemplaza tus datos actuales.</p><div class="row"><button class="btn" data-a="modalClose">Cancelar</button><button class="btn danger" id="impOk">Importar</button></div>`);
+    $('#impOk').onclick = async () => { try { await P.S.importData(JSON.parse($('#impTxt').value)); S = P.S.get(); closeModal(); resched(); toast('Copia importada.'); go('#/hoy'); } catch (e) { toast(e.message && e.message.includes('Paso') ? e.message : 'El texto no es una copia válida.'); } };
+  };
+  A.import = el => { const f = el.files[0]; if (!f) return; confirmBox('Importar reemplaza tus datos actuales por los de la copia. ¿Seguir?', 'Importar', async () => { try { await P.S.importData(JSON.parse(await f.text())); S = P.S.get(); resched(); toast('Copia importada.'); go('#/hoy'); } catch (e) { toast(e.message || 'No se pudo importar.'); } }); };
+  A.wipe = () => confirmBox('Se borran progreso, material, sensaciones y ajustes de este dispositivo. No se puede deshacer.', 'Borrar todo', async () => { await P.N.cancelAll().catch(() => {}); await P.S.wipe(); S = P.S.get(); toast('Datos borrados.'); go('#/hoy'); });
+
+  // notificaciones
+  A.nSave = async () => {
+    const n = S.settings.notif; const wasOn = n.enabled;
+    n.enabled = $('#nEnabled').checked; n.max = +$('#nMax').value;
+    n.times = [$('#nT0').value, $('#nT1').value].filter(Boolean); n.days = [...document.querySelectorAll('input[name=nDay]:checked')].map(i => +i.value);
+    n.quietFrom = $('#nQF').value; n.quietTo = $('#nQT').value;
+    if (n.enabled && !wasOn) { const p = await P.N.requestPermission(); if (p !== 'granted') { n.enabled = false; toast('Sin permiso no se pueden programar. Activalo en los ajustes del sistema.', 5000); } }
+    save();
+    const r = await P.N.reschedule(S).catch(e => ({ error: e.message }));
+    toast(r.error ? r.error : `Listo: ${r.scheduled} recordatorio(s) programado(s), ${r.cancelled} anterior(es) cancelado(s).${r.webOnly ? ' Solo mientras la página esté abierta.' : ''}`, 5000);
+    fillNotifStatus();
+  };
+  A.nTest = async () => { const r = await P.N.test(); toast(r.msg, 6000); setTimeout(fillNotifStatus, 500); };
+  A.nExact = () => P.N.openExactSettings();
+
+  // enlaces de datos simples (data-bind)
+  function bindChange(el) {
+    const path = el.dataset.bind.split('.'); let obj = S; for (let i = 0; i < path.length - 1; i++) obj = obj[path[i]];
+    const k = path[path.length - 1];
+    let v = el.type === 'checkbox' ? el.checked : el.value;
+    if (el.dataset.num) v = +v;
+    if (el.dataset.list) { v = String(v).split(/[,\s]+/).map(Number).filter(x => x > 0).sort((a, b) => a - b); if (!v.length) v = [1, 3, 7]; }
+    const datesChanged = path[0] === 'dates' && obj[k] !== v;
+    obj[k] = v; save();
+    if (datesChanged) {
+      modal(`<p>Cambiaste las fechas. ¿Recalcular el plan desde ${esc(L.fmtDay(L.today() > S.dates.start ? L.today() : S.dates.start))}? Los temas ya trabajados no se reprograman.</p><div class="row"><button class="btn" data-a="modalClose">Ahora no</button><button class="btn primary" id="rc">Recalcular</button></div>`);
+      $('#rc').onclick = () => { closeModal(); A.recalc(); };
+    }
+    if (path[0] === 'dates' || path[0] === 'availability') resched();
+  }
+
+  // ---------- eventos globales ----------
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-a]');
+    if (e.target.id === 'modal' && $('#modal').dataset.dismiss === '1') return closeModal();
+    if (!el || el.tagName === 'SELECT' || (el.tagName === 'INPUT' && el.type !== 'button')) return;
+    const fn = A[el.dataset.a]; if (!fn) return;
+    if (el.tagName === 'A' && fn(el) === 'default') return;
+    e.preventDefault(); fn(el);
+  });
+  document.addEventListener('change', e => {
+    const el = e.target;
+    if (el.dataset.bind) return bindChange(el);
+    if (el.dataset.a && A[el.dataset.a] && (el.tagName === 'SELECT' || el.type === 'file' || el.type === 'checkbox' || el.type === 'number')) A[el.dataset.a](el);
+  });
+  document.addEventListener('input', e => { const t = e.target; if (t.id && t.id.startsWith('ans-') && S.active) { const st = S.active.ans[t.id.slice(4)] = S.active.ans[t.id.slice(4)] || {}; st.text = t.value; save(); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').hidden) closeModal(); });
+  window.addEventListener('hashchange', render);
+
+  // acciones desde notificaciones
+  function onNotifAction(actionId, extra) {
+    if (actionId === 'dismiss') return;
+    if (actionId === 'snooze') { P.N.snooze(S, extra).then(r => toast(r.msg)); return; }
+    if (extra.route === 'session' && extra.unit) return startSession(extra.unit, L.unitDone(S, extra.unit) ? 'review' : 'study');
+    if (extra.route === 'review' && extra.unit) return startSession(extra.unit, 'review');
+    if (extra.route === 'simulacro') return go('#/simulacro');
+    go('#/hoy');
+  }
+
+  async function boot() {
+    const qp = new URLSearchParams(location.search); if (qp.get('hoy')) L.setToday(qp.get('hoy'));
+    S = await P.S.init();
+    P.S.onChange(() => { S = P.S.get(); });
+    if (!P.S.hasDB()) toast('Almacenamiento limitado: exportá copias seguido.');
+    await P.N.setup(onNotifAction);
+    const cap = window.Capacitor;
+    if (cap && cap.Plugins && cap.Plugins.App && P.N.isNative()) {
+      cap.Plugins.App.addListener('backButton', () => { if (!$('#modal').hidden) return closeModal(); if ((location.hash || '#/hoy') !== '#/hoy') return history.back(); cap.Plugins.App.exitApp(); });
+      cap.Plugins.App.addListener('appStateChange', st => { if (st.isActive) { render(); resched(); } else P.S.flush(); });
+    }
+    if (S.active && S.active.timer && S.active.timer.endsAt < Date.now() - 10 * 60000) { S.active.timer = { mode: 'focus', min: S.settings.focusMin, endsAt: Date.now() + S.settings.focusMin * 60000 }; save(); }
+    tick = setInterval(updateTimerPill, 1000);
+    if (!location.hash) location.hash = '#/hoy';
+    render(); resched();
+    document.body.classList.add('ready');
+  }
+  // filtro de silencio durante el foco
+  const origPlan = L.notificationPlan;
+  L.notificationPlan = (s, h) => origPlan(s, h).filter(it => !(s.muteUntil && new Date(it.at).getTime() < s.muteUntil));
+
+  P.app = { boot, go, render, _state: () => S, _startSession: startSession };
+  document.addEventListener('DOMContentLoaded', boot);
+})(window.PAP = window.PAP || {});
+
+</script>
+</body>
+</html>

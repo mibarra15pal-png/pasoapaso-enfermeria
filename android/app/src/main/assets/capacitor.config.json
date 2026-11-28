@@ -1,0 +1,17 @@
+{
+	"appId": "ar.pasoapaso.enfermeria",
+	"appName": "Paso a Paso",
+	"webDir": "www",
+	"android": {
+		"allowMixedContent": false
+	},
+	"plugins": {
+		"LocalNotifications": {
+			"smallIcon": "ic_stat_paso",
+			"iconColor": "#1D6B5B"
+		},
+		"CapacitorHttp": {
+			"enabled": true
+		}
+	}
+}
